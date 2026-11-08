@@ -33,7 +33,7 @@
 
         .glass-card {
             background: rgba(18, 12, 22, 0.85);
-            backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); touch-action: manipulation;
             border: 1px solid rgba(236, 72, 153, 0.2);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -311,6 +311,10 @@
             <div class="flex flex-col md:flex-row gap-4 items-center justify-between bg-slate-900/60 p-4 rounded-3xl border border-slate-800 backdrop-blur-md shadow-lg">
                 <div id="gameSubFilters" class="flex flex-wrap gap-2 w-full md:w-auto">
                     <button class="btn-subfilter active-btn px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('all', this)">All Games</button>
+                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('pubg', this)">PUBG</button>
+                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('deltaforce', this)">Delta Force</button>
+                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('mlbb', this)">MLBB</button>
+                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('fcmobile', this)">FC Mobile</button>
                     <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('codm', this)">CODM</button>
                     <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('efootball', this)">eFootball</button>
                     <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('freefire', this)">Free Fire</button>
@@ -1119,6 +1123,17 @@
         }
 
         let defaultProducts = [
+            { id: 101, title: "PUBG Mobile: 60 UC", price: 800, category: "games", subTag: "pubg", icon: "https://i.postimg.cc/jdVHgMb9/IMG-0815.jpg" },
+            { id: 102, title: "PUBG Mobile: 325 UC", price: 4000, category: "games", subTag: "pubg", icon: "https://i.postimg.cc/jdVHgMb9/IMG-0815.jpg" },
+            { id: 103, title: "PUBG Mobile: 660 UC", price: 8000, category: "games", subTag: "pubg", icon: "https://i.postimg.cc/jdVHgMb9/IMG-0815.jpg" },
+            { id: 104, title: "PUBG Mobile: 1800 UC", price: 21600, category: "games", subTag: "pubg", icon: "https://i.postimg.cc/jdVHgMb9/IMG-0815.jpg" },
+            { id: 105, title: "Delta Force: 300+20 Delta Coins", price: 3600, category: "games", subTag: "deltaforce", icon: "https://i.postimg.cc/Y95WPCJY/IMG-0816.jpg" },
+            { id: 106, title: "Delta Force: 600+60 Delta Coins", price: 7200, category: "games", subTag: "deltaforce", icon: "https://i.postimg.cc/Y95WPCJY/IMG-0816.jpg" },
+            { id: 107, title: "MLBB: Weekly Diamond Pass", price: 1040, category: "games", subTag: "mlbb", icon: "https://i.postimg.cc/x16b2RWs/IMG-0817.jpg" },
+            { id: 108, title: "MLBB: 256 Diamonds", price: 3040, category: "games", subTag: "mlbb", icon: "https://i.postimg.cc/x16b2RWs/IMG-0817.jpg" },
+            { id: 109, title: "MLBB: 565 Diamonds", price: 6000, category: "games", subTag: "mlbb", icon: "https://i.postimg.cc/x16b2RWs/IMG-0817.jpg" },
+            { id: 110, title: "EA Sports FC: 1050 FC Points", price: 6800, category: "games", subTag: "fcmobile", icon: "https://i.postimg.cc/rFcdR3cy/IMG-0818.jpg" },
+            { id: 111, title: "EA Sports FC: 2200 FC Points", price: 13600, category: "games", subTag: "fcmobile", icon: "https://i.postimg.cc/rFcdR3cy/IMG-0818.jpg" },
             { id: 1, title: "CODM: 80 CP", price: 1200, category: "games", subTag: "codm", icon: "https://files.catbox.moe/w4tgaw.jpeg" },
             { id: 2, title: "CODM: 420 CP", price: 5500, category: "games", subTag: "codm", icon: "https://files.catbox.moe/w4tgaw.jpeg" },
             { id: 3, title: "CODM: 880 CP", price: 11000, category: "games", subTag: "codm", icon: "https://files.catbox.moe/w4tgaw.jpeg" },
@@ -1427,20 +1442,32 @@ Join the platform and top up your favorite games here: ${officialSiteUrl}`);
             if(!db) return;
             
             db.collection("products").onSnapshot(snapshot => {
-                if(!snapshot.empty) {
-                    products = [];
-                    snapshot.forEach(doc => {
-                        products.push({ firestoreId: doc.id, ...doc.data() });
-                    });
-                    renderCatalog();
-                    if(document.getElementById('adminDashboardModal').classList.contains('flex')) {
-                        renderAdminProducts();
+                // Always ensure defaultProducts (including new game packages) are present or merged
+                let cloudProducts = [];
+                snapshot.forEach(doc => {
+                    cloudProducts.push({ firestoreId: doc.id, ...doc.data() });
+                });
+                
+                // Merge defaultProducts with cloudProducts so new items are never lost
+                let merged = [...defaultProducts];
+                cloudProducts.forEach(cp => {
+                    let idx = merged.findIndex(m => m.id == cp.id || m.firestoreId == cp.firestoreId);
+                    if(idx !== -1) {
+                        merged[idx] = cp; // take cloud version (like updated prices)
+                    } else {
+                        merged.push(cp);
                     }
-                } else {
-                    defaultProducts.forEach(p => {
-                        db.collection("products").doc(p.id.toString()).set(p);
-                    });
+                });
+                products = merged;
+                renderCatalog();
+                if(document.getElementById('adminDashboardModal').classList.contains('flex')) {
+                    renderAdminProducts();
                 }
+            });
+
+            // Also upsert all defaultProducts to Firestore so they exist in cloud database
+            defaultProducts.forEach(p => {
+                db.collection("products").doc(p.id.toString()).set(p, { merge: true });
             });
 
             db.collection("quotes").onSnapshot(snapshot => {
@@ -2740,6 +2767,39 @@ Click here: ${refLink}`;
                 showToast("Package deleted.");
             }
         }
-    </script>
+    
+        function openCheckout(productId) {
+            const p = products.find(x => x.id == productId || x.firestoreId == productId);
+            if(!p) return;
+            currentSelectedItem = p;
+            document.getElementById('checkoutItemTitle').innerHTML = `Item: <strong class="text-white">${p.title}</strong>`;
+            document.getElementById('checkoutItemPrice').innerText = `₦${Number(p.price).toLocaleString()}`;
+            
+            // Pre-fill saved UID if available
+            if(savedUserUids.length > 0) {
+                document.getElementById('custGameId').value = savedUserUids[0];
+                document.getElementById('quickSelectUidBtn').classList.remove('hidden');
+            } else {
+                document.getElementById('quickSelectUidBtn').classList.add('hidden');
+            }
+            
+            if(currentUser) {
+                document.getElementById('custName').value = currentUser.displayName || currentUser.email.split('@')[0];
+            }
+            
+            nextCheckoutStep(1);
+            openModal('checkoutModal');
+        }
+
+        function nextCheckoutStep(step) {
+            ['checkoutStep1', 'checkoutStep2', 'checkoutStep3'].forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(`checkoutStep${step}`).classList.remove('hidden');
+        }
+
+        function prevCheckoutStep(step) {
+            nextCheckoutStep(step);
+        }
+    
+</script>
 </body>
 </html>
