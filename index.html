@@ -22,7 +22,6 @@
             background-color: #050507;
             color: #f3f4f6;
             overflow-x: hidden;
-            overscroll-behavior-y: none;
             -webkit-overflow-scrolling: touch;
         }
 
@@ -32,22 +31,19 @@
         ::-webkit-scrollbar-thumb:hover { background: #ec4899; }
 
         .glass-card {
-            background: rgba(18, 12, 22, 0.85);
-            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); touch-action: manipulation;
+            background: rgba(18, 12, 22, 0.92);
             border: 1px solid rgba(236, 72, 153, 0.2);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.2s ease;
         }
         .glass-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-2px);
             border-color: rgba(236, 72, 153, 0.6);
-            box-shadow: 0 12px 40px -10px rgba(236, 72, 153, 0.4);
+            box-shadow: 0 8px 30px -10px rgba(236, 72, 153, 0.3);
         }
 
         .glass-modal {
             background: rgba(12, 10, 16, 0.98);
-            backdrop-filter: blur(24px);
             border: 1px solid rgba(236, 72, 153, 0.4);
-            overscroll-behavior: contain;
         }
 
         .pulse-dot {
@@ -69,14 +65,14 @@
             from { transform: translateY(0) scale(1); opacity: 1; }
             to { transform: translateY(120%) scale(0.9); opacity: 0; }
         }
-        .toast-enter { animation: slideInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-        .toast-exit { animation: fadeOutDown 0.4s cubic-bezier(0.7, 0, 0.84, 0) forwards; }
+        .toast-enter { animation: slideInUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .toast-exit { animation: fadeOutDown 0.3s cubic-bezier(0.7, 0, 0.84, 0) forwards; }
         
         .active-btn {
             background: #ec4899 !important;
             color: #000000 !important;
             border-color: #ec4899 !important;
-            box-shadow: 0 8px 20px -4px rgba(236, 72, 153, 0.5) !important;
+            box-shadow: 0 4px 15px -2px rgba(236, 72, 153, 0.5) !important;
         }
 
         #weatherCanvas {
@@ -96,7 +92,7 @@
     <canvas id="weatherCanvas"></canvas>
 
     <!-- AUTHENTICATION MODAL -->
-    <div id="authWallModal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 bg-black/95 backdrop-blur-3xl">
+    <div id="authWallModal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 bg-black/95">
         <div class="glass-modal w-full max-w-md rounded-3xl p-6 sm:p-8 relative shadow-[0_0_60px_rgba(236,72,153,0.3)] border border-pink-500/40">
             <div class="text-center mb-6">
                 <div class="flex items-center justify-center gap-2 mb-2">
@@ -138,7 +134,7 @@
     </div>
 
     <!-- USERNAME & PASSWORD AUTH SUB-MODAL -->
-    <div id="emailAuthModal" class="fixed inset-0 z-[210] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div id="emailAuthModal" class="fixed inset-0 z-[210] hidden items-center justify-center p-4 bg-black/90">
         <div class="glass-modal w-full max-w-md rounded-3xl p-6 sm:p-8 relative shadow-2xl border border-pink-500/40">
             <button onclick="closeModal('emailAuthModal')" class="absolute top-5 right-5 text-slate-400 hover:text-white w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -181,7 +177,7 @@
     </div>
 
     <!-- Header Navbar -->
-    <header class="sticky top-0 z-40 bg-[#09070c]/95 backdrop-blur-xl border-b border-pink-950/40 px-3 sm:px-8 py-3 shadow-md">
+    <header class="sticky top-0 z-40 bg-[#09070c]/95 border-b border-pink-950/40 px-3 sm:px-8 py-3 shadow-md">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchMainCategory('games')">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-lg shadow-emerald-500/40 bg-slate-900 border border-emerald-500/40 flex items-center justify-center">
@@ -275,7 +271,7 @@
     <!-- Main Container -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full space-y-12">
 
-        <!-- DAILY GAMER QUOTE BOX WITH WHATSAPP SHARING (RESETS DAILY AT 12:00 AM) -->
+        <!-- DAILY GAMER QUOTE BOX WITH WHATSAPP SHARING -->
         <section class="glass-modal p-6 sm:p-8 rounded-3xl border border-pink-500/40 relative shadow-xl">
             <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
                 <div class="flex items-center gap-2.5">
@@ -308,7 +304,7 @@
                 <button class="btn-cat px-6 py-3.5 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer" id="catBtn-giftcards" onclick="switchMainCategory('giftcards')">💳 Gift Cards &amp; Subs</button>
             </div>
 
-            <div class="flex flex-col md:flex-row gap-4 items-center justify-between bg-slate-900/60 p-4 rounded-3xl border border-slate-800 backdrop-blur-md shadow-lg">
+            <div class="flex flex-col md:flex-row gap-4 items-center justify-between bg-slate-900/60 p-4 rounded-3xl border border-slate-800 shadow-lg">
                 <div id="gameSubFilters" class="flex flex-wrap gap-2 w-full md:w-auto">
                     <button class="btn-subfilter active-btn px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('all', this)">All Games</button>
                     <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('pubg', this)">PUBG</button>
@@ -406,7 +402,6 @@
         </section>
 
         <!-- FREE FIRE SENSITIVITY GENERATOR TOOL -->
-        <!-- FREE FIRE SENSITIVITY GENERATOR TOOL (SENSIFAI PRO EDITION) -->
         <section id="sensitivity" class="py-12 border-t border-pink-500/20 scroll-mt-24">
             <div class="text-center mb-8">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-400 text-xs font-extrabold uppercase mb-3">
@@ -571,7 +566,7 @@
     </button>
 
     <!-- REAL CUSTOMER CARE MODAL -->
-    <div id="customerSupportModal" class="fixed inset-0 z-[155] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div id="customerSupportModal" class="fixed inset-0 z-[155] hidden items-center justify-center p-4 bg-black/85">
         <div class="glass-modal w-full max-w-md rounded-3xl p-5 relative shadow-2xl flex flex-col h-[560px] border border-emerald-500/40">
             <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
                 <div class="flex items-center gap-2.5">
@@ -611,7 +606,7 @@
     </div>
 
     <!-- AI AGENT CHAT MODAL -->
-    <div id="aiChatModal" class="fixed inset-0 z-[150] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div id="aiChatModal" class="fixed inset-0 z-[150] hidden items-center justify-center p-4 bg-black/85">
         <div class="glass-modal w-full max-w-md rounded-3xl p-5 relative shadow-2xl flex flex-col h-[520px]">
             <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
                 <div class="flex items-center gap-2.5">
@@ -644,7 +639,7 @@
     </div>
 
     <!-- USER ACCOUNT & WALLET DASHBOARD MODAL -->
-    <div id="userDashboardModal" class="fixed inset-0 z-[140] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div id="userDashboardModal" class="fixed inset-0 z-[140] hidden items-center justify-center p-4 bg-black/90">
         <div class="glass-modal w-full max-w-2xl rounded-3xl p-6 sm:p-8 relative shadow-2xl max-h-[90vh] overflow-y-auto space-y-6">
             <button onclick="closeModal('userDashboardModal')" class="absolute top-5 right-5 text-slate-400 hover:text-white w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -722,7 +717,7 @@
     </div>
 
     <!-- CUSTOM CONFIRMATION MODAL -->
-    <div id="customConfirmModal" class="fixed inset-0 z-[250] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div id="customConfirmModal" class="fixed inset-0 z-[250] hidden items-center justify-center p-4 bg-black/90">
         <div class="glass-modal w-full max-w-sm rounded-3xl p-6 text-center shadow-2xl border border-pink-500/40">
             <div class="w-12 h-12 mx-auto rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-400 flex items-center justify-center text-xl mb-3">
                 <i class="fa-solid fa-triangle-exclamation"></i>
@@ -737,7 +732,7 @@
     </div>
 
     <!-- ADD FUNDS / DEPOSIT MODAL -->
-    <div id="addFundsModal" class="fixed inset-0 z-[150] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div id="addFundsModal" class="fixed inset-0 z-[150] hidden items-center justify-center p-4 bg-black/90">
         <div class="glass-modal w-full max-w-md rounded-3xl p-6 sm:p-8 relative shadow-2xl max-h-[95vh] overflow-y-auto space-y-4">
             <button onclick="closeModal('addFundsModal')" class="absolute top-5 right-5 text-slate-400 hover:text-white w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -803,7 +798,7 @@
     </div>
 
     <!-- 3-MINUTE DEPOSIT WAITING TIMER MODAL -->
-    <div id="depositTimerModal" class="fixed inset-0 z-[160] hidden flex-col items-center justify-center p-4 bg-black/95 backdrop-blur-md">
+    <div id="depositTimerModal" class="fixed inset-0 z-[160] hidden flex-col items-center justify-center p-4 bg-black/95">
         <div class="glass-modal w-full max-w-md rounded-3xl p-8 text-center shadow-[0_0_50px_rgba(16,185,129,0.3)] border border-emerald-500/40">
             <div class="w-20 h-20 mx-auto rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl mb-4 animate-pulse">
                 <i class="fa-solid fa-clock"></i>
@@ -822,7 +817,7 @@
     </div>
 
     <!-- CHECKOUT MODAL -->
-    <div id="checkoutModal" class="fixed inset-0 z-[60] items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden">
+    <div id="checkoutModal" class="fixed inset-0 z-[60] items-center justify-center p-4 bg-black/85 hidden">
         <div class="glass-modal w-full max-w-lg rounded-3xl p-6 sm:p-8 relative shadow-2xl max-h-[95vh] overflow-y-auto">
             <button onclick="closeModal('checkoutModal')" class="absolute top-5 right-5 text-slate-400 hover:text-white w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -902,7 +897,7 @@
     </div>
 
     <!-- PROCESSING MODAL -->
-    <div id="processingModal" class="fixed inset-0 z-[110] hidden flex-col items-center justify-center p-4 bg-black/95 backdrop-blur-md">
+    <div id="processingModal" class="fixed inset-0 z-[110] hidden flex-col items-center justify-center p-4 bg-black/95">
         <div class="w-16 h-16 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mb-4" id="processingSpinner"></div>
         <div class="w-16 h-16 rounded-full bg-green-500/20 text-green-400 hidden items-center justify-center text-3xl mb-4" id="processingSuccessIcon">
             <i class="fa-solid fa-check"></i>
@@ -916,7 +911,7 @@
     </div>
 
     <!-- ADMIN LOGIN MODAL -->
-    <div id="adminLoginModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div id="adminLoginModal" class="fixed inset-0 z-[120] hidden items-center justify-center p-4 bg-black/90">
         <div class="glass-modal w-full max-w-sm rounded-3xl p-6 relative shadow-2xl">
             <button onclick="closeModal('adminLoginModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -943,7 +938,7 @@
     </div>
 
     <!-- ADMIN DASHBOARD MODAL -->
-    <div id="adminDashboardModal" class="fixed inset-0 z-[125] hidden flex-col bg-black/95 backdrop-blur-xl p-4 sm:p-8 overflow-y-auto">
+    <div id="adminDashboardModal" class="fixed inset-0 z-[125] hidden flex-col bg-black/95 p-4 sm:p-8 overflow-y-auto">
         <div class="max-w-5xl mx-auto w-full space-y-6">
             <div class="flex items-center justify-between pb-4 border-b border-slate-800">
                 <div class="flex items-center gap-3">
@@ -1087,7 +1082,7 @@
     </div>
 
     <!-- ADMIN RECEIPT VIEWING MODAL -->
-    <div id="receiptViewerModal" class="fixed inset-0 z-[130] hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div id="receiptViewerModal" class="fixed inset-0 z-[130] hidden items-center justify-center p-4 bg-black/90">
         <div class="glass-modal w-full max-w-md rounded-3xl p-6 relative shadow-2xl text-center">
             <button onclick="closeModal('receiptViewerModal')" class="absolute top-4 right-4 text-slate-400 hover:text-white w-7 h-7 rounded-full bg-slate-800 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -1182,7 +1177,6 @@
             { id: 46, title: "Steam $10 Gift Card", price: 16200, category: "giftcards", subTag: "general", icon: "https://files.catbox.moe/vmei3z.webp" }
         ];
 
-        // All new quotes added (Legendary, Grind/Hustle, Resilience/Comeback)
         let defaultQuotes = [
             { id: 1, text: "It's dangerous to go alone! Take this.", author: "The Old Man (The Legend of Zelda)" },
             { id: 2, text: "War. War never changes.", author: "Narrator (Fallout)" },
@@ -1284,15 +1278,9 @@
                     }
                 });
             }
-
-            document.addEventListener('click', (e) => {
-                if (e.target.closest('button') || e.target.closest('a') || e.target.closest('select')) {
-                    playClickSound();
-                }
-            });
         });
 
-        // WEATHER ENGINE (SNOW / FIREWORKS)
+        // WEATHER ENGINE
         function initWeatherEngine() {
             const canvas = document.getElementById('weatherCanvas');
             const ctx = canvas.getContext('2d');
@@ -1307,7 +1295,7 @@
             const isNight = new Date().getHours() >= 18 || new Date().getHours() < 6;
 
             if (!isNight) {
-                for (let i = 0; i < 50; i++) {
+                for (let i = 0; i < 40; i++) {
                     particles.push({
                         x: Math.random() * canvas.width,
                         y: Math.random() * canvas.height,
@@ -1317,7 +1305,7 @@
                     });
                 }
             } else {
-                for (let i = 0; i < 30; i++) {
+                for (let i = 0; i < 20; i++) {
                     particles.push({
                         x: Math.random() * canvas.width,
                         y: canvas.height + Math.random() * 100,
@@ -1412,10 +1400,9 @@
             setInterval(update, 1000);
         }
 
-        // DAILY QUOTE ROTATION (AUTOMATICALLY RESETS EVERY 12:00 AM)
         function rotateDailyQuote() {
             if(quotes.length === 0) return;
-            const todayStr = new Date().toISOString().slice(0, 10); // e.g. "2026-11-01"
+            const todayStr = new Date().toISOString().slice(0, 10);
             let hash = 0;
             for (let i = 0; i < todayStr.length; i++) {
                 hash = todayStr.charCodeAt(i) + ((hash << 5) - hash);
@@ -1429,11 +1416,7 @@
         function shareQuoteToWhatsApp() {
             const textEl = document.getElementById('quoteTextContent').innerText;
             const authorEl = document.getElementById('quoteAuthor').innerText;
-            const shareMsg = encodeURIComponent(`🌟 Daily Gamer Inspiration from NAIJACP.NG:
-
-${textEl} ${authorEl}
-
-Join the platform and top up your favorite games here: ${officialSiteUrl}`);
+            const shareMsg = encodeURIComponent(`🌟 Daily Gamer Inspiration from NAIJACP.NG:\n\n${textEl} ${authorEl}\n\nJoin the platform and top up your favorite games here: ${officialSiteUrl}`);
             window.open(`https://api.whatsapp.com/send?text=${shareMsg}`, '_blank');
             showToast("📲 Quote and link ready to share on WhatsApp!");
         }
@@ -1442,18 +1425,16 @@ Join the platform and top up your favorite games here: ${officialSiteUrl}`);
             if(!db) return;
             
             db.collection("products").onSnapshot(snapshot => {
-                // Always ensure defaultProducts (including new game packages) are present or merged
                 let cloudProducts = [];
                 snapshot.forEach(doc => {
                     cloudProducts.push({ firestoreId: doc.id, ...doc.data() });
                 });
                 
-                // Merge defaultProducts with cloudProducts so new items are never lost
                 let merged = [...defaultProducts];
                 cloudProducts.forEach(cp => {
                     let idx = merged.findIndex(m => m.id == cp.id || m.firestoreId == cp.firestoreId);
                     if(idx !== -1) {
-                        merged[idx] = cp; // take cloud version (like updated prices)
+                        merged[idx] = cp;
                     } else {
                         merged.push(cp);
                     }
@@ -1465,7 +1446,6 @@ Join the platform and top up your favorite games here: ${officialSiteUrl}`);
                 }
             });
 
-            // Also upsert all defaultProducts to Firestore so they exist in cloud database
             defaultProducts.forEach(p => {
                 db.collection("products").doc(p.id.toString()).set(p, { merge: true });
             });
@@ -1628,12 +1608,7 @@ Join the platform and top up your favorite games here: ${officialSiteUrl}`);
         function isValidEmail(email) {
             const clean = email.trim().toLowerCase();
             const re = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-            if (!re.test(clean)) return false;
-            const parts = clean.split('@');
-            if (parts[0].length < 3 || ['asdf', 'qwerty', 'test', 'abc', '123'].includes(parts[0])) {
-                return false;
-            }
-            return true;
+            return re.test(clean);
         }
 
         async function handleEmailAuthSubmit(e) {
@@ -1726,9 +1701,7 @@ Join the platform and top up your favorite games here: ${officialSiteUrl}`);
         function copyReferralLink() {
             if(!currentUser) return;
             const refLink = `https://naijacpstore.github.io/naijacp/?ref=${currentUser.uid}`;
-            const referralMessage = `🔥 Hey! Use my link to join NAIJACP.NG, top up your favorite games instantly, and get amazing holiday wallet bonuses! 🚀
-
-Click here: ${refLink}`;
+            const referralMessage = `🔥 Hey! Use my link to join NAIJACP.NG, top up your favorite games instantly, and get amazing holiday wallet bonuses! 🚀\n\nClick here: ${refLink}`;
             navigator.clipboard.writeText(referralMessage);
             showToast("📋 Referral link & message copied! Share to earn ₦200 bonus.");
         }
@@ -1882,20 +1855,7 @@ Click here: ${refLink}`;
         function sendDepositToTelegram(deposit) {
             const token = "8488576061:AAFVK80sDLouVrO-W-W1Bmv4SJ0gg6CBs9c";
             const chatId = "8682089527";
-            const caption = `💳 *NEW NAIJACP DEPOSIT REQUEST* 💳
-
-` +
-                            `🆔 Ref: #${deposit.id}
-` +
-                            `💰 Amount: ₦${deposit.amount.toLocaleString()}
-` +
-                            `👤 Username: ${deposit.username}
-` +
-                            `📧 Email: ${deposit.userEmail}
-` +
-                            `📅 Date: ${deposit.date}
-` +
-                            `⚡ Status: Pending`;
+            const caption = `💳 *NEW NAIJACP DEPOSIT REQUEST* 💳\n\n🆔 Ref: #${deposit.id}\n💰 Amount: ₦${deposit.amount.toLocaleString()}\n👤 Username: ${deposit.username}\n📧 Email: ${deposit.userEmail}\n📅 Date: ${deposit.date}\n⚡ Status: Pending`;
             try {
                 const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(caption)}&parse_mode=Markdown`;
                 new Image().src = url;
@@ -1905,16 +1865,7 @@ Click here: ${refLink}`;
         function sendSupportToTelegram(ticket) {
             const token = "8488576061:AAFVK80sDLouVrO-W-W1Bmv4SJ0gg6CBs9c";
             const chatId = "8682089527";
-            const caption = `💬 *NEW CUSTOMER CARE MESSAGE* 💬
-
-` +
-                            `🎫 Ticket ID: #${ticket.id}
-` +
-                            `📧 Email: ${ticket.email}
-` +
-                            `💬 Message: ${ticket.message}
-` +
-                            `📅 Date: ${ticket.date}`;
+            const caption = `💬 *NEW CUSTOMER CARE MESSAGE* 💬\n\n🎫 Ticket ID: #${ticket.id}\n📧 Email: ${ticket.email}\n💬 Message: ${ticket.message}\n📅 Date: ${ticket.date}`;
             try {
                 const url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${encodeURIComponent(caption)}&parse_mode=Markdown`;
                 new Image().src = url;
@@ -1982,23 +1933,6 @@ Click here: ${refLink}`;
             if(window.location.hash === '#naijacp-admin-secure') openModal('adminLoginModal');
         }
 
-        function playClickSound() {
-            try {
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(700, audioCtx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(250, audioCtx.currentTime + 0.06);
-                gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-                gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.06);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.06);
-            } catch(e) {}
-        }
-
         function showToast(message) {
             const container = document.getElementById('liveToastContainer');
             const toast = document.createElement('div');
@@ -2011,7 +1945,6 @@ Click here: ${refLink}`;
             }, 4000);
         }
 
-        // MODAL MANAGEMENT WITH APP-LIKE SCROLL LOCK & EDGE CONTAINMENT
         function openModal(id) { 
             const el = document.getElementById(id);
             if(el) { 
@@ -2122,10 +2055,10 @@ Click here: ${refLink}`;
 
             filtered.forEach(p => {
                 grid.innerHTML += `
-                    <div class="glass-card p-5 rounded-3xl flex flex-col justify-between text-center group cursor-pointer border border-slate-800 hover:border-pink-500 transition duration-300 shadow-xl">
+                    <div class="glass-card p-5 rounded-3xl flex flex-col justify-between text-center group cursor-pointer border border-slate-800 hover:border-pink-500 transition duration-200 shadow-xl">
                         <div class="relative">
                             <span class="absolute -top-2 -right-2 text-[9px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full font-bold border border-green-500/35">⚡ Instant</span>
-                            <div class="w-16 h-16 mx-auto bg-slate-900/80 rounded-2xl flex items-center justify-center text-3xl mb-4 border border-slate-800 group-hover:scale-110 transition duration-300 overflow-hidden shadow-inner">
+                            <div class="w-16 h-16 mx-auto bg-slate-900/80 rounded-2xl flex items-center justify-center text-3xl mb-4 border border-slate-800 group-hover:scale-105 transition duration-200 overflow-hidden shadow-inner">
                                 <img src="${p.icon}" class="w-full h-full object-cover rounded-2xl" onerror="this.src='https://files.catbox.moe/w4tgaw.jpeg'">
                             </div>
                         </div>
@@ -2237,7 +2170,7 @@ Click here: ${refLink}`;
                 let reply = `🤖 Boss, for instant human support and holiday deposit verifications, please use the **Customer Care 👥** button on the bottom left!`;
                 chatMessages.innerHTML += `
                     <div class="flex justify-start">
-                        <div class="bg-slate-900 border border-slate-800 p-3.5 rounded-2xl text-slate-300 max-w-[85%] leading-relaxed">
+                        <div class="glass-modal p-3.5 rounded-2xl text-slate-300 max-w-[85%] leading-relaxed">
                             ${reply}
                         </div>
                     </div>
@@ -2417,23 +2350,7 @@ Click here: ${refLink}`;
 
         function downloadOrderReceipt() {
             if(!lastSuccessfulOrder) return;
-            const receiptText = `=== NAIJACP.NG TRANSACTION RECEIPT ===
-` +
-                                `Order ID: #${lastSuccessfulOrder.id}
-` +
-                                `Date: ${lastSuccessfulOrder.date}
-` +
-                                `Customer: ${lastSuccessfulOrder.customer}
-` +
-                                `Game UID: ${lastSuccessfulOrder.gameId}
-` +
-                                `Package: ${lastSuccessfulOrder.product}
-` +
-                                `Amount Paid: ₦${lastSuccessfulOrder.amount.toLocaleString()}
-` +
-                                `Status: ${lastSuccessfulOrder.status}
-` +
-                                `=====================================`;
+            const receiptText = `=== NAIJACP.NG TRANSACTION RECEIPT ===\nOrder ID: #${lastSuccessfulOrder.id}\nDate: ${lastSuccessfulOrder.date}\nCustomer: ${lastSuccessfulOrder.customer}\nGame UID: ${lastSuccessfulOrder.gameId}\nPackage: ${lastSuccessfulOrder.product}\nAmount Paid: ₦${lastSuccessfulOrder.amount.toLocaleString()}\nStatus: ${lastSuccessfulOrder.status}\n=====================================`;
             const blob = new Blob([receiptText], { type: 'text/plain' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -2775,7 +2692,6 @@ Click here: ${refLink}`;
             document.getElementById('checkoutItemTitle').innerHTML = `Item: <strong class="text-white">${p.title}</strong>`;
             document.getElementById('checkoutItemPrice').innerText = `₦${Number(p.price).toLocaleString()}`;
             
-            // Pre-fill saved UID if available
             if(savedUserUids.length > 0) {
                 document.getElementById('custGameId').value = savedUserUids[0];
                 document.getElementById('quickSelectUidBtn').classList.remove('hidden');
@@ -2799,7 +2715,6 @@ Click here: ${refLink}`;
         function prevCheckoutStep(step) {
             nextCheckoutStep(step);
         }
-    
-</script>
+    </script>
 </body>
 </html>
