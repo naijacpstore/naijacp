@@ -1210,6 +1210,7 @@
         let sensiShareCount = 0;
         let dataShareCount = 0;
         let currentUser = null;
+        let referredByUid = localStorage.getItem('naijacp_referredBy') || '';
         let isRegisteringEmail = false;
         let depositTimerInterval = null;
         let lastSuccessfulOrder = null;
@@ -1217,6 +1218,13 @@
         const officialSiteUrl = "https://naijacpstore.github.io/naijacp/?ref=vpboSKoAz8MV0lwIt71KlKhgfHW2";
 
         document.addEventListener("DOMContentLoaded", async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const refParam = urlParams.get('ref');
+            if (refParam) {
+                localStorage.setItem('naijacp_referredBy', refParam);
+                showToast(`🎉 Referral link detected! Register or sign in to claim your ₦200 free welcome bonus.`);
+            }
+
             initCloudSync();
             startLiveUsers();
             startFakePurchases();
@@ -1237,13 +1245,22 @@
                         const doc = await userRef.get();
                         if (!doc.exists) {
                             const generatedUsername = user.displayName ? user.displayName.replace(/\s+/g, '').toLowerCase() : user.email.split('@')[0];
+                            let gInitialBalance = 0;
+                            let gRefBy = localStorage.getItem('naijacp_referredBy') || '';
+                            if (gRefBy && gRefBy !== user.uid) {
+                                gInitialBalance = 200;
+                            }
                             await userRef.set({
                                 username: generatedUsername,
                                 email: user.email || `${user.uid}@social.com`,
-                                balance: 0,
+                                balance: gInitialBalance,
+                                referredBy: gRefBy,
                                 savedUids: [],
                                 createdAt: Date.now()
                             });
+                            if (gInitialBalance > 0) {
+                                showToast("🎁 ₦200 Free Welcome Bonus credited from your referral!");
+                            }
                         }
                         showToast("🎉 Successfully signed in!");
                     }
@@ -1560,13 +1577,22 @@ Join the platform and top up your favorite games here: ${officialSiteUrl}`);
                     }
 
                     const res = await auth.createUserWithEmailAndPassword(email, password);
+                    let initialBalance = 0;
+                    let refBy = localStorage.getItem('naijacp_referredBy') || '';
+                    if (refBy && refBy !== res.user.uid) {
+                        initialBalance = 200; // Referee gets ₦200 free welcome bonus!
+                    }
                     await db.collection("users").doc(res.user.uid).set({
                         username: username,
                         email: email,
-                        balance: 0,
+                        balance: initialBalance,
+                        referredBy: refBy,
                         savedUids: [],
                         createdAt: Date.now()
                     });
+                    if (initialBalance > 0) {
+                        showToast("🎁 ₦200 Free Welcome Bonus credited from your referral!");
+                    }
                     showToast("🎉 Account created successfully!");
                     closeModal('emailAuthModal');
                 } else {
@@ -2238,7 +2264,27 @@ Click here: ${refLink}`;
             const phoneNum = document.getElementById('custPhone').value.trim() || "N/A";
 
             userWalletBalance -= currentSelectedItem.price;
-            if(db && currentUser) db.collection("users").doc(currentUser.uid).update({ balance: userWalletBalance });
+            if(db && currentUser) {
+                db.collection("users").doc(currentUser.uid).update({ balance: userWalletBalance });
+                
+                // Check if user was referred by someone -> credit referrer ₦200 cash bonus!
+                db.collection("users").doc(currentUser.uid).get().then(doc => {
+                    if (doc.exists && doc.data().referredBy) {
+                        const referrerUid = doc.data().referredBy;
+                        if (referrerUid && referrerUid !== currentUser.uid) {
+                            // Credit referrer wallet balance in Firestore
+                            db.collection("users").doc(referrerUid).get().then(refDoc => {
+                                const currentRefBal = refDoc.exists ? (refDoc.data().balance || 0) : 0;
+                                const currentRefEarnings = refDoc.exists ? (refDoc.data().referralEarnings || 0) : 0;
+                                db.collection("users").doc(referrerUid).set({
+                                    balance: currentRefBal + 200,
+                                    referralEarnings: currentRefEarnings + 200
+                                }, { merge: true });
+                            });
+                        }
+                    }
+                });
+            }
             updateWalletUI();
 
             const newOrder = {
