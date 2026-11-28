@@ -172,7 +172,7 @@
     <!-- Header Navbar -->
     <header class="sticky top-0 z-40 bg-[#09070c]/98 border-b border-pink-950/40 px-3 sm:px-8 py-3 shadow-md">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchMainCategory('games')">
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchAppScreen('store'); switchMainCategory('games')">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden shadow-lg shadow-emerald-500/40 bg-slate-900 border border-emerald-500/40 flex items-center justify-center">
                     <i class="fa-solid fa-tree text-emerald-400 text-base sm:text-lg"></i>
                 </div>
@@ -211,11 +211,14 @@
                     <p class="text-slate-300 text-xs sm:text-sm max-w-xl">Fastest game top-ups in Nigeria with instant automated delivery. Powered by NAIJATOPUP.</p>
                 </div>
                 <div class="flex flex-wrap gap-3 justify-center">
-                    <button onclick="openAddFundsModal()" class="px-6 py-4 bg-emerald-500 hover:bg-emerald-400 text-black font-black rounded-2xl text-xs shadow-lg transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-wallet"></i> 💳 + ADD FUNDS TO WALLET
+                    <button onclick="openAddFundsModal()" class="px-5 py-4 bg-emerald-500 hover:bg-emerald-400 text-black font-black rounded-2xl text-xs shadow-lg transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-wallet"></i> 💳 + ADD FUNDS
                     </button>
-                    <button onclick="scrollToSection('sensitivity')" class="px-6 py-4 bg-pink-500 hover:bg-pink-400 text-black font-black rounded-2xl text-xs shadow-lg transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-crosshair"></i> 🔥 FREE FIRE SENSI
+                    <button onclick="switchAppScreen('store')" id="navScreenStoreBtn" class="px-5 py-4 bg-slate-900 hover:bg-slate-800 text-white border border-pink-500/40 font-black rounded-2xl text-xs shadow-lg transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-gamepad text-pink-400"></i> 🛒 ORDERS &amp; PACKAGES
+                    </button>
+                    <button onclick="switchAppScreen('sensi')" id="navScreenSensiBtn" class="px-5 py-4 bg-pink-500 hover:bg-pink-400 text-black font-black rounded-2xl text-xs shadow-lg transition flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-crosshair"></i> 🎯 AIM FIX SENSI (DMS)
                     </button>
                 </div>
             </div>
@@ -289,6 +292,24 @@
             </div>
         </section>
 
+        <!-- SCREEN NAVIGATION TABS (ORDERS/PACKAGES vs SENSITIVITY HUB) -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-900/80 p-2.5 rounded-3xl border border-pink-500/30 shadow-xl">
+            <button onclick="switchAppScreen('store'); switchMainCategory('games');" id="tabScreen-games" class="py-3.5 px-4 rounded-2xl bg-pink-500 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                <i class="fa-solid fa-gamepad"></i> Game Top-Ups
+            </button>
+            <button onclick="switchAppScreen('store'); switchMainCategory('gadgets');" id="tabScreen-gadgets" class="py-3.5 px-4 rounded-2xl bg-slate-950 text-slate-300 hover:text-white border border-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-headset text-pink-400"></i> Gaming Gear
+            </button>
+            <button onclick="switchAppScreen('store'); switchMainCategory('giftcards');" id="tabScreen-giftcards" class="py-3.5 px-4 rounded-2xl bg-slate-950 text-slate-300 hover:text-white border border-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-gift text-emerald-400"></i> Gift Cards
+            </button>
+            <button onclick="switchAppScreen('sensi');" id="tabScreen-sensi" class="py-3.5 px-4 rounded-2xl bg-slate-950 text-pink-400 hover:bg-pink-500/20 border border-pink-500/40 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-crosshair"></i> Aim Fix Sensi
+            </button>
+        </div>
+
+        <!-- SCREEN 1: ORDERS & PACKAGES STOREFRONT VIEW -->
+        <div id="storeScreenView" class="space-y-12">
         <!-- CATEGORY SELECTORS & SEARCH -->
         <div class="space-y-6">
             <div class="flex flex-wrap items-center gap-3 justify-center sm:justify-start">
@@ -394,144 +415,341 @@
             </div>
         </section>
 
-        <!-- FREE FIRE SENSITIVITY GENERATOR TOOL -->
-        <section id="sensitivity" class="py-12 border-t border-pink-500/20 scroll-mt-24">
-            <div class="text-center mb-8">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-400 text-xs font-extrabold uppercase mb-3">
-                    <i class="fa-solid fa-crosshair"></i> SensiAI Pro Neural Engine · Live Edition
-                </div>
-                <h2 class="text-3xl font-extrabold text-white">Free Fire Advanced Auto-Headshot Sensi</h2>
-                <p class="text-slate-400 text-sm mt-2">Share to 5 WhatsApp groups to unlock AI hardware calibration, custom DPI, weapon modifiers &amp; invisible name tools.</p>
+
+        </div>
+
+        <!-- SCREEN 2: DEDICATED PACKAGE ORDER SCREEN (OPENS WHEN ANY PACKAGE IS CLICKED) -->
+        <div id="packageOrderScreenView" class="hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <button onclick="switchAppScreen('store')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer transition">
+                    <i class="fa-solid fa-arrow-left text-pink-400"></i> Back to All Packages
+                </button>
+                <span class="text-[11px] font-extrabold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">⚡ Instant Automated Dispatch</span>
             </div>
 
-            <div class="glass-modal p-6 sm:p-8 rounded-3xl border border-pink-500/30 max-w-3xl mx-auto shadow-2xl relative">
-                <div id="sensiUnlockArea" class="space-y-5">
-                    <div class="p-4 rounded-2xl bg-pink-500/10 border border-pink-500/30 flex items-center justify-between text-xs">
-                        <span class="text-slate-300 font-bold">Step 1: Complete WhatsApp Group Shares</span>
-                        <span id="taskProgressText" class="text-pink-400 font-black text-sm">0/5 Shares</span>
+            <div class="glass-modal p-6 sm:p-8 rounded-3xl border border-pink-500/40 max-w-2xl mx-auto shadow-2xl space-y-6">
+                <div class="flex flex-col sm:flex-row items-center gap-5 pb-6 border-b border-slate-800 text-center sm:text-left">
+                    <div class="w-20 h-20 rounded-2xl bg-slate-950 border border-pink-500/40 overflow-hidden shrink-0 shadow-lg">
+                        <img id="pkgScreenImg" src="https://files.catbox.moe/w4tgaw.jpeg" alt="Package Icon" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex-grow">
+                        <span class="text-[10px] uppercase font-black tracking-widest text-pink-400 bg-pink-500/10 px-2.5 py-1 rounded-full border border-pink-500/30">Selected Package Order</span>
+                        <h2 id="pkgScreenTitle" class="text-2xl font-black text-white mt-2">Package Title</h2>
+                        <div class="text-2xl font-black text-emerald-400 mt-1" id="pkgScreenPrice">₦0</div>
+                    </div>
+                </div>
+
+                <form id="screenOrderForm" onsubmit="submitScreenOrder(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">Your Full Name / Gamer Tag</label>
+                        <input type="text" id="scrCustName" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition" placeholder="e.g. John Doe" required>
                     </div>
 
-                    <div class="w-full bg-slate-900 rounded-full h-3 overflow-hidden border border-slate-800">
-                        <div id="progressBar" class="bg-pink-500 h-full w-0 transition-all duration-300"></div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold text-slate-300 uppercase">Player ID / Account ID / Tag</label>
+                            <button type="button" id="scrQuickUidBtn" onclick="applySavedUidToScreen()" class="hidden text-[10px] bg-pink-500/20 text-pink-400 hover:bg-pink-500 hover:text-black px-2.5 py-1 rounded-lg font-bold transition cursor-pointer">⚡ Apply Saved UID</button>
+                        </div>
+                        <input type="text" id="scrCustGameId" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition" placeholder="e.g. 6823019283" required>
                     </div>
 
-                    <button onclick="shareToWhatsApp()" class="w-full py-4 rounded-2xl bg-green-500 hover:bg-green-400 text-black font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-green-500/20 cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
-                        <span>Share to WhatsApp Group (<span id="sharesLeft">5</span> Left)</span>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase mb-1.5">WhatsApp Phone Number</label>
+                        <input type="tel" id="scrCustPhone" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition" placeholder="e.g. 08012345678" required>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-pink-950/50 to-slate-950 border border-pink-500/40 p-4 rounded-2xl space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] text-slate-400 uppercase font-extrabold tracking-wider">Available Wallet Balance</span>
+                                <div class="text-xl font-black text-white mt-0.5">₦<span id="scrWalletBalance">0</span></div>
+                            </div>
+                            <button type="button" onclick="openAddFundsModal()" class="px-3.5 py-2 bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500 hover:text-black rounded-xl font-extrabold text-xs transition cursor-pointer flex items-center gap-1 border border-emerald-500/30">
+                                <i class="fa-solid fa-plus"></i> Add Funds
+                            </button>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 rounded-2xl bg-pink-500 hover:bg-pink-400 text-black font-black text-sm shadow-lg shadow-pink-500/20 transition cursor-pointer flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-bolt"></i> Confirm &amp; Pay Instantly ⚡
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: DEDICATED FULL RED AIM FIX SENSITIVITY SCREEN (SPONSORED BY DMS | VERIFIED BY DMS & ODUNWIRE) -->
+        <section id="sensitivity" class="hidden space-y-8 scroll-mt-24">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <button onclick="switchAppScreen('store')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer transition">
+                    <i class="fa-solid fa-arrow-left text-pink-400"></i> Back to Storefront
+                </button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 text-[11px] font-black uppercase tracking-wider">
+                        <i class="fa-solid fa-award mr-1"></i> Sponsored by DMS
+                    </span>
+                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-black uppercase tracking-wider">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Verified by DMS &amp; ODUNWIRE
+                    </span>
+                </div>
+            </div>
+
+            <!-- HEADER & LANGUAGE SELECTOR -->
+            <div class="text-center space-y-3">
+                <div class="w-20 h-20 mx-auto rounded-full bg-pink-500/10 border-2 border-pink-500 flex items-center justify-center shadow-[0_0_25px_rgba(236,72,153,0.45)] relative">
+                    <i class="fa-solid fa-crosshair text-3xl text-pink-400"></i>
+                    <span class="absolute -bottom-2 bg-emerald-500 text-black text-[9px] font-black px-2 py-0.5 rounded-full uppercase">PRO AI</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight uppercase">
+                    FULL RED <span class="text-pink-500">AIM FIX SETTINGS</span>
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm font-bold">
+                    Sponsored by <span class="text-pink-400">DMS</span> • Officially Verified by <span class="text-emerald-400">DMS</span> &amp; <span class="text-emerald-400">ODUNWIRE</span> 🛡️
+                </p>
+
+                <div class="flex justify-center pt-1">
+                    <div class="inline-flex items-center gap-2 bg-slate-900 border border-pink-500/30 rounded-xl px-3.5 py-2">
+                        <i class="fa-solid fa-globe text-pink-400 text-xs"></i>
+                        <select id="sensiLangSelect" onchange="changeSensiLanguage(this.value)" class="bg-transparent text-white text-xs font-bold focus:outline-none cursor-pointer">
+                            <option value="en" class="bg-slate-950">🇬🇧 English</option>
+                            <option value="pcm" class="bg-slate-950">🇳🇬 Nigerian Pidgin</option>
+                            <option value="yo" class="bg-slate-950">🇳🇬 Yorùbá</option>
+                            <option value="ha" class="bg-slate-950">🇳🇬 Hausa</option>
+                            <option value="ig" class="bg-slate-950">🇳🇬 Igbo</option>
+                            <option value="id" class="bg-slate-950">🇮🇩 Bahasa Indonesia</option>
+                            <option value="es" class="bg-slate-950">🇪🇸 Español</option>
+                            <option value="pt" class="bg-slate-950">🇧🇷 Português</option>
+                            <option value="fr" class="bg-slate-950">🇫🇷 Français</option>
+                            <option value="ar" class="bg-slate-950">🇸🇦 العربية</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 1: 3-TIER WHATSAPP SHARE VERIFICATION (2 SHARES EACH + 10-SECOND ROLLING VERIFICATION) -->
+            <div id="sensiStep1GateCard" class="glass-modal p-6 sm:p-8 rounded-3xl border border-pink-500/40 max-w-2xl mx-auto shadow-2xl space-y-5">
+                <div class="text-center space-y-2">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-black uppercase">
+                        <i class="fa-solid fa-lock"></i> <span id="sensiGateTitleTxt">Step 1: Share Verification Required</span>
+                    </div>
+                    <p id="sensiGateDescTxt" class="text-slate-400 text-xs leading-relaxed">
+                        Complete all 3 WhatsApp Share Rolls below (2 shares per roll + 10-second verification timer) to unlock the DMS &amp; ODUNWIRE Aim Fix Hub.
+                    </p>
+                </div>
+
+                <!-- ROLL 1 -->
+                <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3" id="rollBox1">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-extrabold text-white" id="rollTitle1">1. Primary Share Roll (DMS Sponsor Link)</span>
+                        <span id="rollCountBadge1" class="px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-400 font-black">0/2 Shares</span>
+                    </div>
+                    <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                        <div id="rollBar1" class="bg-pink-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                    <button type="button" id="rollBtn1" onclick="triggerShareRoll(1)" class="w-full py-3.5 rounded-xl bg-green-500 hover:bg-green-400 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span id="rollBtnTxt1">Share on WhatsApp (0/2) ➔</span>
                     </button>
                 </div>
 
-                <div id="sensiFormArea" class="hidden space-y-6">
-                    <div class="p-3.5 rounded-xl bg-pink-500/20 border border-pink-500/40 text-pink-300 text-xs text-center font-bold">
-                        <i class="fa-solid fa-circle-check text-green-400 mr-1"></i> Shares verified! Configure your hardware parameters below for AI neural calibration.
+                <!-- ROLL 2 -->
+                <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3" id="rollBox2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-extrabold text-white" id="rollTitle2">2. Secondary Share Roll (ODUNWIRE Verified)</span>
+                        <span id="rollCountBadge2" class="px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-400 font-black">0/2 Shares</span>
                     </div>
-                    
-                    <form id="sensiForm" onsubmit="generateSensi(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Exact Phone Brand &amp; Model</label>
-                            <input type="text" id="phoneModel" placeholder="e.g. iPhone X, Tecno Spark 10, Samsung A12" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition" required>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Device RAM Tier</label>
-                            <select id="ramSize" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition" required>
-                                <option value="2">2 GB RAM (Low-End)</option>
-                                <option value="3">3 GB RAM (Entry-Level)</option>
-                                <option value="4" selected>4 GB RAM (Mid-Range)</option>
-                                <option value="6">6 GB RAM (Gaming Mid)</option>
-                                <option value="8">8 GB RAM (High-End)</option>
-                                <option value="12">12 GB+ RAM (Flagship Ultra)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Screen Refresh Rate</label>
-                            <select id="refreshRate" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition">
-                                <option value="60">60 Hz (Standard Display)</option>
-                                <option value="90">90 Hz (Smooth Display)</option>
-                                <option value="120" selected>120 Hz (Ultra Smooth)</option>
-                                <option value="144">144 Hz+ (Gaming Flagship)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Preferred Playstyle</label>
-                            <select id="playstyle" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition">
-                                <option value="onetap">🎯 One-Tap Headshot Focus</option>
-                                <option value="drag">✋ Drag Shot Balanced</option>
-                                <option value="rusher">⚡ Aggressive Rusher / Fast Drag</option>
-                                <option value="spray">💨 Full Spray / Zero Recoil</option>
-                                <option value="sniper">🔭 Sniper / AWM Precision</option>
-                            </select>
-                        </div>
-                        <div class="md:col-span-2 mt-2">
-                            <button type="submit" class="w-full py-4 rounded-2xl bg-pink-500 hover:bg-pink-400 text-black font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-pink-500/20 cursor-pointer">
-                                <i class="fa-solid fa-microchip"></i> Run AI Sensi Neural Calibration ⚡
+                    <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                        <div id="rollBar2" class="bg-pink-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                    <button type="button" id="rollBtn2" onclick="triggerShareRoll(2)" class="w-full py-3.5 rounded-xl bg-green-500 hover:bg-green-400 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span id="rollBtnTxt2">Share on WhatsApp (0/2) ➔</span>
+                    </button>
+                </div>
+
+                <!-- ROLL 3 -->
+                <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-3" id="rollBox3">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-extrabold text-white" id="rollTitle3">3. Final Share Roll (Full Red Unlock)</span>
+                        <span id="rollCountBadge3" class="px-2.5 py-0.5 rounded-full bg-pink-500/20 text-pink-400 font-black">0/2 Shares</span>
+                    </div>
+                    <div class="w-full bg-slate-900 rounded-full h-2 overflow-hidden border border-slate-800">
+                        <div id="rollBar3" class="bg-pink-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                    <button type="button" id="rollBtn3" onclick="triggerShareRoll(3)" class="w-full py-3.5 rounded-xl bg-green-500 hover:bg-green-400 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                        <i class="fa-brands fa-whatsapp text-base"></i>
+                        <span id="rollBtnTxt3">Share on WhatsApp (0/2) ➔</span>
+                    </button>
+                </div>
+
+                <button type="button" id="btnUnlockSensiHub" onclick="unlockSensiHubScreen()" disabled class="w-full py-4 rounded-2xl bg-slate-800 text-slate-500 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-not-allowed">
+                    <i class="fa-solid fa-lock"></i> <span id="unlockHubBtnTxt">Complete All 3 Share Rolls to Unlock</span>
+                </button>
+            </div>
+
+            <!-- STEP 2: MAIN AIM FIX GENERATOR HUB (DEVICE INPUT + 5-SHARE GENERATOR GATE + RESULTS) -->
+            <div id="sensiStep2HubCard" class="hidden space-y-8 max-w-3xl mx-auto">
+                <div class="glass-modal p-6 sm:p-8 rounded-3xl border border-pink-500/40 shadow-2xl space-y-6">
+                    <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs text-center font-bold">
+                        <i class="fa-solid fa-shield-check mr-1"></i> Sponsored by DMS • Verified by DMS &amp; ODUNWIRE — Hardware Calibration Unlocked!
+                    </div>
+
+                    <!-- OS SWITCHER -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2" id="sensiLblPlatform">Select Device Platform</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button type="button" id="sensiOsAndroid" onclick="setSensiOS('android')" class="py-3.5 px-4 rounded-2xl bg-pink-500 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                                <i class="fa-brands fa-android text-base"></i> Android
+                            </button>
+                            <button type="button" id="sensiOsIphone" onclick="setSensiOS('iphone')" class="py-3.5 px-4 rounded-2xl bg-slate-950 text-slate-300 border border-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-brands fa-apple text-base"></i> iPhone / iOS
                             </button>
                         </div>
-                    </form>
-
-                    <!-- AI LOADING SIMULATION OVERLAY -->
-                    <div id="aiLoadingBox" class="hidden p-6 rounded-2xl bg-slate-950 border border-pink-500/40 text-center space-y-3">
-                        <div class="w-12 h-12 border-4 border-pink-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
-                        <p id="aiLoadingStatus" class="text-pink-400 font-bold text-xs">🤖 AI Neural Engine analyzing touch sampling &amp; hardware specs...</p>
                     </div>
 
-                    <!-- SENSI RESULTS DISPLAY -->
-                    <div id="sensiResults" class="hidden space-y-6 pt-4 border-t border-slate-800">
-                        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
-                            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center">
-                                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">General Sensi</span>
-                                <span class="text-xl font-black text-green-400" id="valGen">195</span>
-                            </div>
-                            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center">
-                                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Red Dot Sight</span>
-                                <span class="text-xl font-black text-green-400" id="valRed">185</span>
-                            </div>
-                            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center">
-                                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">2X Scope</span>
-                                <span class="text-xl font-black text-green-400" id="val2x">175</span>
-                            </div>
-                            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center">
-                                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">4X Scope</span>
-                                <span class="text-xl font-black text-green-400" id="val4x">160</span>
-                            </div>
-                            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center">
-                                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Fire Button Size</span>
-                                <span class="text-xl font-black text-pink-400" id="valFireBtn">48%</span>
-                            </div>
-                            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 text-center">
-                                <span class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Android DPI</span>
-                                <span class="text-sm font-black text-cyan-400" id="valDpi">540</span>
-                            </div>
+                    <!-- DEVICE MODEL, RAM/SERIES & YEAR -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5" id="sensiLblModel">Device Model Name</label>
+                            <input type="text" id="sensiDeviceName" oninput="onSensiDeviceInput()" placeholder="e.g. iPhone X, Tecno Spark 10, Samsung A12, Redmi Note 12..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition">
+                            <div id="sensiLiveTargetStatus" class="hidden text-[11px] font-bold mt-1.5"></div>
                         </div>
 
-                        <!-- WEAPON MODIFIERS & J-SHAPE DRAG -->
-                        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3 text-xs">
-                            <h4 class="text-pink-400 font-extrabold uppercase tracking-wider"><i class="fa-solid fa-crosshairs mr-1"></i> Weapon-Wise Fine-Tuned Modifiers &amp; Technique</h4>
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-300">
-                                <div class="bg-slate-900 p-3 rounded-xl">
-                                    <strong class="text-white block mb-1">💥 Shotguns (M1887 / M1014):</strong>
-                                    <span>Fast upward J-Shape drag. Swipe fire button down slightly and drag instantly upward toward enemy head.</span>
-                                </div>
-                                <div class="bg-slate-900 p-3 rounded-xl">
-                                    <strong class="text-white block mb-1">⚡ SMG (MP40 / UMP):</strong>
-                                    <span>Continuous short bursts with General sensitivity locked at top range for rapid tracking.</span>
-                                </div>
-                            </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5" id="sensiLblSpec">Select Device RAM</label>
+                            <select id="sensiSpecSelect" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition"></select>
                         </div>
 
-                        <!-- INVISIBLE SPACE & NICKNAME STYLER TOOLS -->
-                        <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3 text-xs">
-                            <h4 class="text-pink-400 font-extrabold uppercase tracking-wider"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Free Fire Invisible Name Space &amp; Nickname Styler</h4>
-                            <p class="text-slate-400 text-[11px]">Copy the Hangul Filler (U+3164) or zero-width space for blank/styled Free Fire gamer tags.</p>
-                            <div class="flex flex-wrap gap-2">
-                                <button type="button" onclick="navigator.clipboard.writeText('⠀'); showToast('📋 Hangul invisible space copied!')" class="px-3.5 py-2 bg-pink-500/20 hover:bg-pink-500 hover:text-black text-pink-300 rounded-xl font-bold transition cursor-pointer">📋 Copy Hangul Space (U+3164)</button>
-                                <button type="button" onclick="navigator.clipboard.writeText('​'); showToast('📋 Zero-width space copied!')" class="px-3.5 py-2 bg-pink-500/20 hover:bg-pink-500 hover:text-black text-pink-300 rounded-xl font-bold transition cursor-pointer">📋 Copy Zero-Width Space</button>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5" id="sensiLblYear">Purchase / Release Year</label>
+                            <input type="number" id="sensiReleaseYear" placeholder="e.g. 2022, 2026..." min="2012" max="2027" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition">
+                        </div>
+                    </div>
+
+                    <!-- 5-SHARE GENERATOR VERIFICATION GATE (WITH 5-SECOND COUNTDOWN PER SHARE) -->
+                    <div class="bg-pink-500/10 border border-pink-500/35 rounded-2xl p-5 space-y-4">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-extrabold text-pink-300 uppercase" id="genShareTitleTxt">Final Step: Share 5 Times to Generate Sensi</span>
+                            <span id="genShareCountBadge" class="px-3 py-1 rounded-full bg-pink-500 text-black font-black">0/5 Verified</span>
+                        </div>
+                        <p id="genShareDescTxt" class="text-slate-300 text-xs">
+                            Share this DMS &amp; ODUNWIRE Aim Fix tool 5 times on WhatsApp (each share verifies after a 5-second countdown) to unlock the Generate button.
+                        </p>
+                        <div class="w-full bg-slate-950 rounded-full h-2.5 overflow-hidden border border-slate-800">
+                            <div id="genShareProgressBar" class="bg-pink-500 h-full w-0 transition-all duration-300"></div>
+                        </div>
+                        <button type="button" id="btnGenShareWhatsApp" onclick="triggerFinalGenShare()" class="w-full py-3.5 rounded-xl bg-green-500 hover:bg-green-400 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-lg">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span id="btnGenShareTxt">Share to Verify (0/5) 📲</span>
+                        </button>
+                    </div>
+
+                    <button type="button" id="btnGenerateFullRed" onclick="generateFullRedSensitivity()" disabled class="w-full py-4 rounded-2xl bg-slate-800 text-slate-500 font-black text-sm uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-not-allowed">
+                        <i class="fa-solid fa-crosshair"></i> <span id="btnGenFullRedTxt">GET FULL RED SETTINGS (LOCKED 0/5)</span>
+                    </button>
+                </div>
+
+                <!-- GENERATED SENSITIVITY RESULTS CARD -->
+                <div id="sensiResultContainer" class="hidden glass-modal p-6 sm:p-8 rounded-3xl border border-pink-500/45 shadow-2xl space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-800">
+                        <span id="sensiTargetLockBadge" class="px-3.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-black uppercase">
+                            🎯 TARGET LOCK: DEVICE
+                        </span>
+                        <span class="text-[11px] font-extrabold text-emerald-400">
+                            <i class="fa-solid fa-circle-check"></i> Verified by DMS &amp; ODUNWIRE
+                        </span>
+                    </div>
+
+                    <div>
+                        <h3 id="sensiScaleHeading" class="text-sm font-black text-pink-400 uppercase tracking-wider mb-4">
+                            🎯 In-Game Sensitivity (0 - 200 Scale)
+                        </h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                            <div class="bg-slate-950 p-4 rounded-2xl border-l-4 border-pink-500 border border-slate-800">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold">General</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="outResGen" class="text-2xl font-black text-white">195</span>
+                                    <span class="text-[9px] font-black text-pink-400">RED LOCK</span>
+                                </div>
                             </div>
-                            <div class="flex flex-wrap gap-2 pt-2">
-                                <span class="bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 text-white font-mono cursor-pointer hover:border-pink-500" onclick="navigator.clipboard.writeText('亗 SENSI 亗'); showToast('Copied tag!')">亗 SENSI 亗</span>
-                                <span class="bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 text-white font-mono cursor-pointer hover:border-pink-500" onclick="navigator.clipboard.writeText('⚡SENSI⚡'); showToast('Copied tag!')">⚡SENSI⚡</span>
-                                <span class="bg-slate-900 px-3 py-1.5 rounded-xl border border-slate-800 text-white font-mono cursor-pointer hover:border-pink-500" onclick="navigator.clipboard.writeText('『TG』SENSI'); showToast('Copied tag!')">『TG』SENSI</span>
+                            <div class="bg-slate-950 p-4 rounded-2xl border-l-4 border-pink-500 border border-slate-800">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold">Red Dot</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="outResRed" class="text-2xl font-black text-white">190</span>
+                                    <span class="text-[9px] font-black text-pink-400">BOOSTER</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-2xl border-l-4 border-pink-500 border border-slate-800">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold">2x Scope</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="outRes2x" class="text-2xl font-black text-white">182</span>
+                                    <span class="text-[9px] font-black text-emerald-400">STABLE</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-2xl border-l-4 border-pink-500 border border-slate-800">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold">4x Scope</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="outRes4x" class="text-2xl font-black text-white">174</span>
+                                    <span class="text-[9px] font-black text-emerald-400">NO RECOIL</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-2xl border-l-4 border-pink-500 border border-slate-800">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold">Sniper Scope</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="outResSniper" class="text-2xl font-black text-white">88</span>
+                                    <span class="text-[9px] font-black text-amber-400">ONE-TAP</span>
+                                </div>
+                            </div>
+                            <div class="bg-slate-950 p-4 rounded-2xl border-l-4 border-pink-500 border border-slate-800">
+                                <span class="block text-[10px] text-slate-400 uppercase font-bold">Free Look</span>
+                                <div class="flex items-baseline justify-between mt-1">
+                                    <span id="outResFree" class="text-2xl font-black text-white">135</span>
+                                    <span class="text-[9px] font-black text-cyan-400">SMOOTH</span>
+                                </div>
                             </div>
                         </div>
+                    </div>
+
+                    <button type="button" onclick="copyDmsSensitivity()" class="w-full py-3.5 rounded-2xl bg-pink-500/15 hover:bg-pink-500 text-pink-300 hover:text-black border border-pink-500/40 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-copy"></i> <span id="outCopyBtnTxt">Copy Sensitivity Settings</span>
+                    </button>
+
+                    <!-- FIRE BUTTON DRAG PREVIEW -->
+                    <div class="bg-slate-950 border border-dashed border-pink-500/40 rounded-2xl p-5 text-center space-y-2">
+                        <div class="text-xs font-black text-pink-400 uppercase" id="outHudTitle">🔥 Fire Button Drag Technique</div>
+                        <svg width="110" height="110" viewBox="0 0 100 100" class="mx-auto">
+                            <rect x="5" y="5" width="90" height="90" rx="12" fill="#09070c" stroke="#1e1b2e" stroke-width="2"/>
+                            <line x1="50" y1="5" x2="50" y2="95" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2 2"/>
+                            <line x1="5" y1="50" x2="95" y2="50" stroke="rgba(255,255,255,0.06)" stroke-dasharray="2 2"/>
+                            <path d="M68 52 L68 28" stroke="#ec4899" stroke-width="3.5" stroke-linecap="round"/>
+                            <polyline points="62,35 68,26 74,35" fill="none" stroke="#ec4899" stroke-width="3.5"/>
+                            <circle cx="68" cy="70" r="16" fill="rgba(236, 72, 153, 0.25)" stroke="#ec4899" stroke-width="2"/>
+                            <circle cx="68" cy="70" r="4" fill="#ec4899"/>
+                            <text x="50" y="18" fill="#10b981" font-size="6" font-weight="bold" text-anchor="middle">SWIPE UP TO HEAD</text>
+                        </svg>
+                        <div id="outFireBtnAdvice" class="text-xs font-extrabold text-amber-300">
+                            Fire Button Size: 48% | Lower Right Placement
+                        </div>
+                    </div>
+
+                    <!-- OS-SPECIFIC SYSTEM TWEAKS -->
+                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
+                        <h4 id="outSystemTweaksTitle" class="text-xs font-black text-amber-400 uppercase tracking-wider">⚡ System Tweaks</h4>
+                        <div id="outTweaksList" class="text-xs text-slate-300 space-y-2 leading-relaxed"></div>
+                    </div>
+
+                    <!-- INVISIBLE NAME & NICKNAME STYLER -->
+                    <div class="bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3 text-xs">
+                        <h4 class="text-pink-400 font-extrabold uppercase tracking-wider"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Invisible Space &amp; Pro Tag Styler</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="navigator.clipboard.writeText('⠀'); showToast('📋 Hangul invisible space copied!')" class="px-3.5 py-2 bg-pink-500/20 hover:bg-pink-500 hover:text-black text-pink-300 rounded-xl font-bold transition cursor-pointer">📋 Copy Hangul Space (U+3164)</button>
+                            <button type="button" onclick="navigator.clipboard.writeText('​'); showToast('📋 Zero-width space copied!')" class="px-3.5 py-2 bg-pink-500/20 hover:bg-pink-500 hover:text-black text-pink-300 rounded-xl font-bold transition cursor-pointer">📋 Copy Zero-Width Space</button>
+                            <span class="bg-slate-900 px-3 py-2 rounded-xl border border-slate-800 text-white font-mono cursor-pointer hover:border-pink-500" onclick="navigator.clipboard.writeText('亗 DMS 亗'); showToast('Copied tag!')">亗 DMS 亗</span>
+                            <span class="bg-slate-900 px-3 py-2 rounded-xl border border-slate-800 text-white font-mono cursor-pointer hover:border-pink-500" onclick="navigator.clipboard.writeText('⚡ODUNWIRE⚡'); showToast('Copied tag!')">⚡ODUNWIRE⚡</span>
+                        </div>
+                    </div>
+
+                    <div class="text-center pt-2 border-t border-slate-800 text-[11px] text-slate-400 font-bold">
+                        Sponsored by <span class="text-pink-400">DMS</span> • Verified by <span class="text-emerald-400">DMS</span> &amp; <span class="text-emerald-400">ODUNWIRE</span>
                     </div>
                 </div>
             </div>
@@ -541,7 +759,8 @@
     <!-- SECRET FOOTER TRIGGER -->
     <footer class="border-t border-slate-800 bg-[#040306] py-10 text-slate-500 text-xs text-center mt-auto select-none space-y-2">
         <p onclick="handleSecretFooterClick()" class="cursor-pointer">© <span id="footerYear">2026</span> NaijaTopUp Marketplace. All Rights Reserved. 🎄</p>
-        <p class="text-[11px]">🛡️ Secure Centralized Gaming &amp; Digital Top-Up Infrastructure (Holiday Edition)</p>
+        <p class="text-[11px] text-slate-400 font-semibold">🏆 Aim Fix Hub Sponsored by <span class="text-pink-400 font-bold">DMS</span> • Verified by <span class="text-emerald-400 font-bold">DMS</span> &amp; <span class="text-emerald-400 font-bold">ODUNWIRE</span></p>
+        <p class="text-[11px]">🛡️ Secure Centralized Gaming &amp; Digital Top-Up Infrastructure</p>
     </footer>
 
     <!-- Toast Notifications Container -->
@@ -2214,85 +2433,537 @@ Click here: ${refLink}`;
             }
         }
 
-        function shareToWhatsApp() {
-            sensiShareCount++;
-            const remaining = Math.max(0, 5 - sensiShareCount);
-            const progress = (Math.min(sensiShareCount, 5) / 5) * 100;
-            
-            document.getElementById('taskProgressText').innerText = `${Math.min(sensiShareCount, 5)}/5 Shares`;
-            document.getElementById('progressBar').style.width = `${progress}%`;
-            document.getElementById('sharesLeft').innerText = remaining;
+        // ==========================================
+        // MULTI-SCREEN NAVIGATION (ORDERS / PACKAGES vs AIM FIX SENSITIVITY)
+        // ==========================================
+        function switchAppScreen(screenName) {
+            const storeView = document.getElementById('storeScreenView');
+            const pkgOrderView = document.getElementById('packageOrderScreenView');
+            const sensiView = document.getElementById('sensitivity');
 
-            const text = encodeURIComponent(`🔥 Get Free Fire Headshot Sensi & Holiday Top-Ups at NAIJATOPUP.NG! Check it out: ${officialSiteUrl}`);
-            window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+            storeView.classList.add('hidden');
+            pkgOrderView.classList.add('hidden');
+            sensiView.classList.add('hidden');
 
-            if(sensiShareCount >= 5) {
-                setTimeout(() => {
-                    document.getElementById('sensiUnlockArea').classList.add('hidden');
-                    document.getElementById('sensiFormArea').classList.remove('hidden');
-                }, 1000);
+            // Reset top nav tab styles
+            ['games', 'gadgets', 'giftcards', 'sensi'].forEach(t => {
+                const btn = document.getElementById(`tabScreen-${t}`);
+                if (btn) {
+                    btn.className = 'py-3.5 px-4 rounded-2xl bg-slate-950 text-slate-300 hover:text-white border border-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer';
+                }
+            });
+
+            if (screenName === 'sensi') {
+                sensiView.classList.remove('hidden');
+                const sensiBtn = document.getElementById('tabScreen-sensi');
+                if (sensiBtn) {
+                    sensiBtn.className = 'py-3.5 px-4 rounded-2xl bg-pink-500 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
+                }
+                initSensiHubState();
+                sensiView.scrollIntoView({ behavior: 'smooth' });
+            } else if (screenName === 'packageOrder') {
+                pkgOrderView.classList.remove('hidden');
+                pkgOrderView.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                storeView.classList.remove('hidden');
+                const activeCatBtn = document.getElementById(`tabScreen-${currentMainCat}`) || document.getElementById('tabScreen-games');
+                if (activeCatBtn) {
+                    activeCatBtn.className = 'py-3.5 px-4 rounded-2xl bg-pink-500 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
+                }
             }
         }
 
-        function generateSensi(e) {
-            e.preventDefault();
-            const phoneInput = document.getElementById('phoneModel').value.trim().toLowerCase();
-            const ram = document.getElementById('ramSize').value;
-            const refresh = document.getElementById('refreshRate').value;
-            const playstyle = document.getElementById('playstyle').value;
+        // ==========================================
+        // DMS & ODUNWIRE AIM FIX SENSITIVITY ENGINE
+        // ==========================================
+        let sensiOS = 'android';
+        let sensiLang = 'en';
+        let rollShares = { 1: 0, 2: 0, 3: 0 };
+        let rollRolling = { 1: false, 2: false, 3: false };
+        let finalGenShares = 0;
+        let finalGenRolling = false;
+        let lastGeneratedDmsSensi = null;
 
-            const loadingBox = document.getElementById('aiLoadingBox');
-            const statusText = document.getElementById('aiLoadingStatus');
-            const resultsBox = document.getElementById('sensiResults');
+        const dmsAndroidRAMs = ["2 GB RAM", "3 GB RAM", "4 GB RAM", "6 GB RAM", "8 GB RAM", "12 GB RAM", "16 GB RAM"];
+        const dmsIphoneSeries = [
+            "iPhone 6 / 6s / 7 / 8 Series",
+            "iPhone X / XR / XS / XS Max",
+            "iPhone 11 / 11 Pro / 11 Pro Max",
+            "iPhone 12 / 12 Mini / 12 Pro Max",
+            "iPhone 13 / 13 Mini / 13 Pro Max",
+            "iPhone 14 / 14 Plus / 14 Pro Max",
+            "iPhone 15 / 15 Plus / 15 Pro Max",
+            "iPhone 16 / 16 Plus / 16 Pro Max",
+            "iPhone 17 / 17 Air / 17 Pro Max",
+            "iPhone 18 / 18 Pro / 18 Pro Max / Ultra"
+        ];
 
-            loadingBox.classList.remove('hidden');
-            resultsBox.classList.add('hidden');
+        const dmsTranslations = {
+            en: {
+                gateTitle: "Step 1: Share Verification Required",
+                gateDesc: "Complete all 3 WhatsApp Share Rolls below (2 shares per roll + 10-second verification timer) to unlock the DMS & ODUNWIRE Aim Fix Hub.",
+                roll1: "1. Primary Share Roll (DMS Sponsor Link)",
+                roll2: "2. Secondary Share Roll (ODUNWIRE Verified)",
+                roll3: "3. Final Share Roll (Full Red Unlock)",
+                unlockLocked: "Complete All 3 Share Rolls to Unlock",
+                unlockReady: "🔓 ACCESS AIM FIX GENERATOR HUB",
+                lblPlatform: "Select Device Platform",
+                lblModel: "Device Model Name",
+                lblRam: "Select Device RAM",
+                lblIphone: "Select iPhone Series",
+                lblYear: "Purchase / Release Year",
+                genShareTitle: "Final Step: Share 5 Times to Generate Sensi",
+                genShareDesc: "Share this DMS & ODUNWIRE Aim Fix tool 5 times on WhatsApp (each share verifies after a 5-second countdown) to unlock the Generate button.",
+                scaleHead: "🎯 In-Game Sensitivity (0 - 200 Scale)",
+                hudTitle: "🔥 Fire Button Drag Technique",
+                copyBtn: "Copy Sensitivity Settings",
+                copiedBtn: "✓ Copied to Clipboard!"
+            },
+            pcm: {
+                gateTitle: "Step 1: Share Make You Unlock Am",
+                gateDesc: "Complete all 3 WhatsApp Share Rolls below (2 shares each + 10 seconds roll timer) so you go fit open DMS & ODUNWIRE Aim Fix Hub.",
+                roll1: "1. First Share Roll (DMS Sponsor Link)",
+                roll2: "2. Second Share Roll (ODUNWIRE Verified)",
+                roll3: "3. Third Share Roll (Full Red Unlock)",
+                unlockLocked: "Finish All 3 Share Rolls First",
+                unlockReady: "🔓 OPEN AIM FIX GENERATOR HUB NOW",
+                lblPlatform: "Select Phone Type",
+                lblModel: "Phone Model Name",
+                lblRam: "Select Phone RAM",
+                lblIphone: "Select iPhone Type",
+                lblYear: "Year Wey You Buy Am / Release Year",
+                genShareTitle: "Last Step: Share 5 Times Before You Generate",
+                genShareDesc: "Share this DMS & ODUNWIRE Aim Fix tool 5 times for WhatsApp (5 seconds countdown per share) before you fit generate.",
+                scaleHead: "🎯 Game Sensitivity (0 - 200 Scale)",
+                hudTitle: "🔥 How To Drag Fire Button",
+                copyBtn: "Copy Sensitivity Settings",
+                copiedBtn: "✓ You Don Copy Am!"
+            },
+            yo: {
+                gateTitle: "Igbesẹ 1: Pin Lati Ṣii",
+                gateDesc: "Pari gbogbo awọn iyipo pinpin WhatsApp 3 ni isalẹ (pinpin 2 fun ọkọọkan + iṣẹju-aaya 10) lati ṣii DMS & ODUNWIRE Aim Fix Hub.",
+                roll1: "1. Iyipo Pinpin Akọkọ (DMS)",
+                roll2: "2. Iyipo Pinpin Keji (ODUNWIRE)",
+                roll3: "3. Iyipo Pinpin Kẹta (Full Red)",
+                unlockLocked: "Pari Gbogbo Iyipo 3 Lati Ṣii",
+                unlockReady: "🔓 ṢII AIM FIX GENERATOR HUB",
+                lblPlatform: "Yan Irú Ẹ̀rọ",
+                lblModel: "Orúkọ Ẹ̀rọ Rẹ",
+                lblRam: "Yan RAM Ẹ̀rọ",
+                lblIphone: "Yan Irú iPhone",
+                lblYear: "Ọdún Ìjáde",
+                genShareTitle: "Igbesẹ Ikẹhin: Pin Ni Igba 5 Lati Gba Sensi",
+                genShareDesc: "Pin irinṣẹ DMS & ODUNWIRE yii ni igba 5 lori WhatsApp (iṣẹju-aaya 5 fun ọkọọkan) lati ṣii bọtini naa.",
+                scaleHead: "🎯 Sensitifiiti In-Game (0 - 200 Scale)",
+                hudTitle: "🔥 Ilana Fa Bọtini Ina",
+                copyBtn: "Da Eto Sensitivity Kọ",
+                copiedBtn: "✓ Ti Da Kọ!"
+            },
+            ha: {
+                gateTitle: "Mataki na 1: Raba Don Buɗewa",
+                gateDesc: "Kammala duk rarraba WhatsApp guda 3 a ƙasa (sau 2 kowanne + daƙiƙa 10) don buɗe DMS & ODUNWIRE Aim Fix Hub.",
+                roll1: "1. Rarraba na Farko (DMS)",
+                roll2: "2. Rarraba na Biyu (ODUNWIRE)",
+                roll3: "3. Rarraba na Uku (Full Red)",
+                unlockLocked: "Kammala Duk Rarraba 3 Don Buɗewa",
+                unlockReady: "🔓 BUƊE AIM FIX GENERATOR HUB",
+                lblPlatform: "Zaɓi Nau'in Waya",
+                lblModel: "Sunan Waya",
+                lblRam: "Zaɓi RAM na Waya",
+                lblIphone: "Zaɓi Nau'in iPhone",
+                lblYear: "Shekarar Fito",
+                genShareTitle: "Mataki na Ƙarshe: Raba Sau 5 Don Fitar da Sensi",
+                genShareDesc: "Raba wannan kayan aiki na DMS & ODUNWIRE sau 5 a WhatsApp (daƙiƙa 5 kowanne) don buɗe maɓallin.",
+                scaleHead: "🎯 Game Sensitivity (0 - 200 Scale)",
+                hudTitle: "🔥 Tsarin Jan Maɓallin Harbi",
+                copyBtn: "Kwafi Saitunan Sensitivity",
+                copiedBtn: "✓ An Kwafa!"
+            },
+            ig: {
+                gateTitle: "Nzọụkwụ 1: Keesaa Ka I Mepee",
+                gateDesc: "Mechaa nkeji nkesa WhatsApp 3 dị n'okpuru (nkesa 2 maka nke ọ bụla + sekọnd 10) ka i mepee DMS & ODUNWIRE Aim Fix Hub.",
+                roll1: "1. Nkesa Mbụ (DMS)",
+                roll2: "2. Nkesa Nke Abụọ (ODUNWIRE)",
+                roll3: "3. Nkesa Nke Atọ (Full Red)",
+                unlockLocked: "Mechaa Nkesa 3 Niile Ka I Mepee",
+                unlockReady: "🔓 MEPEE AIM FIX GENERATOR HUB",
+                lblPlatform: "Họrọ Ụdị Igwe",
+                lblModel: "Aha Igwe Gị",
+                lblRam: "Họrọ RAM Igwe",
+                lblIphone: "Họrọ Ụdị iPhone",
+                lblYear: "Afọ E Wepụtara Ya",
+                genShareTitle: "Nzọụkwụ Ikpeazụ: Keesaa Ugboro 5 Ka I Nweta Sensi",
+                genShareDesc: "Keesaa ngwa DMS & ODUNWIRE a ugboro 5 na WhatsApp (sekọnd 5 maka nke ọ bụla) ka i mepee bọtịnụ.",
+                scaleHead: "🎯 Sensitifiiti Egwuregwu (0 - 200 Scale)",
+                hudTitle: "🔥 Usoro Ịdọrọ Bọtịnụ Ọkụ",
+                copyBtn: "Kopịa Ntọala Sensitivity",
+                copiedBtn: "✓ Akopịala Ya!"
+            }
+        };
 
-            let steps = [
-                "🤖 AI Neural Engine analyzing touch sampling & hardware specs...",
-                `🔍 Calibrating hardware profile (${ram}GB RAM, ${refresh}Hz)...`,
-                "⚡ Optimizing gyroscope & drag velocity curves...",
-                "✨ Sensi successfully calibrated!"
-            ];
+        function initSensiHubState() {
+            populateSensiSpecDropdown();
+            updateSensiRollUI();
+            updateFinalGenShareUI();
+        }
 
-            let stepIdx = 0;
-            const interval = setInterval(() => {
-                stepIdx++;
-                if(stepIdx < steps.length) {
-                    statusText.innerText = steps[stepIdx];
+        function changeSensiLanguage(langCode) {
+            sensiLang = langCode;
+            const t = dmsTranslations[langCode] || dmsTranslations.en;
+            document.getElementById('sensiGateTitleTxt').innerText = t.gateTitle;
+            document.getElementById('sensiGateDescTxt').innerText = t.gateDesc;
+            document.getElementById('rollTitle1').innerText = t.roll1;
+            document.getElementById('rollTitle2').innerText = t.roll2;
+            document.getElementById('rollTitle3').innerText = t.roll3;
+            document.getElementById('sensiLblPlatform').innerText = t.lblPlatform;
+            document.getElementById('sensiLblModel').innerText = t.lblModel;
+            document.getElementById('sensiLblYear').innerText = t.lblYear;
+            document.getElementById('genShareTitleTxt').innerText = t.genShareTitle;
+            document.getElementById('genShareDescTxt').innerText = t.genShareDesc;
+            document.getElementById('sensiScaleHeading').innerText = t.scaleHead;
+            document.getElementById('outHudTitle').innerText = t.hudTitle;
+            document.getElementById('outCopyBtnTxt').innerText = t.copyBtn;
+            populateSensiSpecDropdown();
+            updateSensiRollUI();
+        }
+
+        function triggerShareRoll(rollNum) {
+            if (rollRolling[rollNum] || rollShares[rollNum] >= 2) return;
+
+            const shareMsg = encodeURIComponent(`🎯 *FULL RED AIM FIX SETTINGS + SENSI (IOS/ANDROID)* 🔥
+Sponsored by *DMS* | Verified by *DMS & ODUNWIRE* 🛡️
+
+Get Free Fire & Gaming Headshot Calibration + Instant Game Top-Ups here:
+${officialSiteUrl}`);
+            window.open(`https://api.whatsapp.com/send?text=${shareMsg}`, '_blank');
+
+            rollRolling[rollNum] = true;
+            let timeLeft = 10;
+            const btn = document.getElementById(`rollBtn${rollNum}`);
+            const btnTxt = document.getElementById(`rollBtnTxt${rollNum}`);
+            btn.disabled = true;
+            btn.className = 'w-full py-3.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-wait';
+            btnTxt.innerText = `⏳ Rolling Verification (${timeLeft}s)...`;
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    btnTxt.innerText = `⏳ Rolling Verification (${timeLeft}s)...`;
                 } else {
-                    clearInterval(interval);
-                    loadingBox.classList.add('hidden');
-
-                    let hash = 0;
-                    const combinedKey = phoneInput + "_" + ram + "_" + refresh + "_" + playstyle;
-                    for (let i = 0; i < combinedKey.length; i++) {
-                        hash = combinedKey.charCodeAt(i) + ((hash << 5) - hash);
-                    }
-                    hash = Math.abs(hash);
-
-                    let baseGen = 180 + (hash % 18);
-                    let baseRed = 175 + ((hash >> 2) % 18);
-                    let base2x = 165 + ((hash >> 3) % 20);
-                    let base4x = 155 + ((hash >> 4) % 22);
-                    let fireBtn = 42 + (hash % 10);
-                    let dpi = phoneInput.includes('iphone') ? "N/A" : (520 + (hash % 100));
-
-                    if(playstyle === 'onetap') { baseGen += 8; baseRed += 10; }
-                    if(playstyle === 'rusher') { baseGen += 12; fireBtn -= 2; }
-                    if(playstyle === 'sniper') { baseGen -= 10; }
-
-                    document.getElementById('valGen').innerText = baseGen;
-                    document.getElementById('valRed').innerText = baseRed;
-                    document.getElementById('val2x').innerText = base2x;
-                    document.getElementById('val4x').innerText = base4x;
-                    document.getElementById('valFireBtn').innerText = fireBtn + "%";
-                    document.getElementById('valDpi').innerText = dpi;
-
-                    resultsBox.classList.remove('hidden');
-                    showToast("🎯 AI Headshot Sensi generated and cached successfully!");
+                    clearInterval(timer);
+                    rollRolling[rollNum] = false;
+                    rollShares[rollNum] = Math.min(2, rollShares[rollNum] + 1);
+                    updateSensiRollUI();
+                    showToast(`✅ Roll ${rollNum}: Share ${rollShares[rollNum]}/2 verified!`);
                 }
-            }, 500);
+            }, 1000);
+        }
+
+        function updateSensiRollUI() {
+            const t = dmsTranslations[sensiLang] || dmsTranslations.en;
+            for (let i = 1; i <= 3; i++) {
+                if (rollRolling[i]) continue;
+                const count = rollShares[i];
+                const badge = document.getElementById(`rollCountBadge${i}`);
+                const bar = document.getElementById(`rollBar${i}`);
+                const btn = document.getElementById(`rollBtn${i}`);
+                const btnTxt = document.getElementById(`rollBtnTxt${i}`);
+                const box = document.getElementById(`rollBox${i}`);
+
+                if (badge) badge.innerText = `${count}/2 Shares`;
+                if (bar) bar.style.width = `${(count / 2) * 100}%`;
+
+                if (count >= 2) {
+                    if (box) box.className = 'bg-emerald-500/10 p-4 rounded-2xl border border-emerald-500/40 space-y-3';
+                    if (badge) badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-black';
+                    if (btn) {
+                        btn.disabled = true;
+                        btn.className = 'w-full py-3.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-default';
+                    }
+                    if (btnTxt) btnTxt.innerText = `✓ VERIFIED (2/2 SHARES)`;
+                } else {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.className = 'w-full py-3.5 rounded-xl bg-green-500 hover:bg-green-400 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
+                    }
+                    if (btnTxt) btnTxt.innerText = `Share on WhatsApp (${count}/2) ➔`;
+                }
+            }
+
+            const unlockBtn = document.getElementById('btnUnlockSensiHub');
+            const unlockTxt = document.getElementById('unlockHubBtnTxt');
+            if (rollShares[1] >= 2 && rollShares[2] >= 2 && rollShares[3] >= 2) {
+                unlockBtn.disabled = false;
+                unlockBtn.className = 'w-full py-4 rounded-2xl bg-pink-500 hover:bg-pink-400 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-pink-500/25';
+                unlockTxt.innerText = t.unlockReady;
+            } else {
+                unlockBtn.disabled = true;
+                unlockBtn.className = 'w-full py-4 rounded-2xl bg-slate-800 text-slate-500 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-not-allowed';
+                unlockTxt.innerText = t.unlockLocked;
+            }
+        }
+
+        function unlockSensiHubScreen() {
+            if (rollShares[1] < 2 || rollShares[2] < 2 || rollShares[3] < 2) return;
+            document.getElementById('sensiStep1GateCard').classList.add('hidden');
+            document.getElementById('sensiStep2HubCard').classList.remove('hidden');
+            showToast("🔓 DMS & ODUNWIRE Aim Fix Generator Hub Unlocked!");
+        }
+
+        function setSensiOS(os) {
+            sensiOS = os;
+            const btnAnd = document.getElementById('sensiOsAndroid');
+            const btnIos = document.getElementById('sensiOsIphone');
+            if (os === 'android') {
+                btnAnd.className = 'py-3.5 px-4 rounded-2xl bg-pink-500 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
+                btnIos.className = 'py-3.5 px-4 rounded-2xl bg-slate-950 text-slate-300 border border-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer';
+            } else {
+                btnIos.className = 'py-3.5 px-4 rounded-2xl bg-pink-500 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
+                btnAnd.className = 'py-3.5 px-4 rounded-2xl bg-slate-950 text-slate-300 border border-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer';
+            }
+            populateSensiSpecDropdown();
+        }
+
+        function populateSensiSpecDropdown() {
+            const t = dmsTranslations[sensiLang] || dmsTranslations.en;
+            const lbl = document.getElementById('sensiLblSpec');
+            const sel = document.getElementById('sensiSpecSelect');
+            if (!sel) return;
+            const currentVal = sel.value;
+            sel.innerHTML = '';
+
+            if (sensiOS === 'android') {
+                if (lbl) lbl.innerText = t.lblRam;
+                dmsAndroidRAMs.forEach(r => {
+                    const opt = document.createElement('option');
+                    opt.value = r;
+                    opt.textContent = r;
+                    if (r === currentVal || (!currentVal && r === '4 GB RAM')) opt.selected = true;
+                    sel.appendChild(opt);
+                });
+            } else {
+                if (lbl) lbl.innerText = t.lblIphone;
+                dmsIphoneSeries.forEach(s => {
+                    const opt = document.createElement('option');
+                    opt.value = s;
+                    opt.textContent = s;
+                    if (s === currentVal || (!currentVal && s.includes('iPhone 16'))) opt.selected = true;
+                    sel.appendChild(opt);
+                });
+            }
+        }
+
+        function onSensiDeviceInput() {
+            const val = document.getElementById('sensiDeviceName').value.trim();
+            const lowerVal = val.toLowerCase();
+            const statusEl = document.getElementById('sensiLiveTargetStatus');
+
+            if (!val) {
+                statusEl.classList.add('hidden');
+                return;
+            }
+            statusEl.classList.remove('hidden');
+
+            if (lowerVal.includes('iphone') || lowerVal.includes('ipad') || lowerVal.includes('apple')) {
+                if (sensiOS !== 'iphone') setSensiOS('iphone');
+                const sel = document.getElementById('sensiSpecSelect');
+                if (lowerVal.includes('6') || lowerVal.includes('7') || lowerVal.includes('8')) sel.value = dmsIphoneSeries[0];
+                else if (lowerVal.includes('x') || lowerVal.includes('xr') || lowerVal.includes('xs')) sel.value = dmsIphoneSeries[1];
+                else if (lowerVal.includes('11')) sel.value = dmsIphoneSeries[2];
+                else if (lowerVal.includes('12')) sel.value = dmsIphoneSeries[3];
+                else if (lowerVal.includes('13')) sel.value = dmsIphoneSeries[4];
+                else if (lowerVal.includes('14')) sel.value = dmsIphoneSeries[5];
+                else if (lowerVal.includes('15')) sel.value = dmsIphoneSeries[6];
+                else if (lowerVal.includes('16')) sel.value = dmsIphoneSeries[7];
+                else if (lowerVal.includes('17')) sel.value = dmsIphoneSeries[8];
+                else if (lowerVal.includes('18')) sel.value = dmsIphoneSeries[9];
+            } else {
+                if (sensiOS !== 'android') setSensiOS('android');
+            }
+
+            if (val.length < 3) {
+                statusEl.className = 'text-[11px] font-bold mt-1.5 text-amber-400';
+                statusEl.innerText = '⚠️ Model name too short. Type full device model.';
+            } else {
+                statusEl.className = 'text-[11px] font-bold mt-1.5 text-emerald-400';
+                statusEl.innerText = `✓ Target Lock Ready: ${val.toUpperCase()}`;
+            }
+        }
+
+        function triggerFinalGenShare() {
+            if (finalGenRolling || finalGenShares >= 5) return;
+
+            const shareMsg = encodeURIComponent(`🔥 *BEST AIM FIX SETTINGS + SENSI (IOS/ANDROID)* 🎯
+Sponsored by *DMS* • Verified by *DMS & ODUNWIRE* 🛡️
+
+Unlock your custom Full Red Aim Settings & instant game top-ups:
+${officialSiteUrl}`);
+            window.open(`https://api.whatsapp.com/send?text=${shareMsg}`, '_blank');
+
+            finalGenRolling = true;
+            let timeLeft = 5;
+            const btn = document.getElementById('btnGenShareWhatsApp');
+            const btnTxt = document.getElementById('btnGenShareTxt');
+            btn.disabled = true;
+            btn.className = 'w-full py-3.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-wait';
+            btnTxt.innerText = `⏳ Verifying Share (${timeLeft}s)...`;
+
+            const timer = setInterval(() => {
+                timeLeft--;
+                if (timeLeft > 0) {
+                    btnTxt.innerText = `⏳ Verifying Share (${timeLeft}s)...`;
+                } else {
+                    clearInterval(timer);
+                    finalGenRolling = false;
+                    finalGenShares = Math.min(5, finalGenShares + 1);
+                    updateFinalGenShareUI();
+                    showToast(`✅ Generator Share ${finalGenShares}/5 verified!`);
+                }
+            }, 1000);
+        }
+
+        function updateFinalGenShareUI() {
+            const badge = document.getElementById('genShareCountBadge');
+            const bar = document.getElementById('genShareProgressBar');
+            const shareBtn = document.getElementById('btnGenShareWhatsApp');
+            const shareBtnTxt = document.getElementById('btnGenShareTxt');
+            const genBtn = document.getElementById('btnGenerateFullRed');
+            const genBtnTxt = document.getElementById('btnGenFullRedTxt');
+
+            if (badge) badge.innerText = `${finalGenShares}/5 Verified`;
+            if (bar) bar.style.width = `${(finalGenShares / 5) * 100}%`;
+
+            if (finalGenShares >= 5) {
+                if (shareBtn) {
+                    shareBtn.disabled = true;
+                    shareBtn.className = 'w-full py-3.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-default';
+                }
+                if (shareBtnTxt) shareBtnTxt.innerText = '✓ ALL 5 SHARES VERIFIED';
+
+                if (genBtn) {
+                    genBtn.disabled = false;
+                    genBtn.className = 'w-full py-4 rounded-2xl bg-pink-500 hover:bg-pink-400 text-black font-black text-sm uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-pink-500/25';
+                }
+                if (genBtnTxt) genBtnTxt.innerText = 'GET FULL RED SETTINGS ⚡';
+            } else {
+                if (!finalGenRolling && shareBtn) {
+                    shareBtn.disabled = false;
+                    shareBtn.className = 'w-full py-3.5 rounded-xl bg-green-500 hover:bg-green-400 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-lg';
+                    shareBtnTxt.innerText = `Share to Verify (${finalGenShares}/5) 📲`;
+                }
+                if (genBtn) {
+                    genBtn.disabled = true;
+                    genBtn.className = 'w-full py-4 rounded-2xl bg-slate-800 text-slate-500 font-black text-sm uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-not-allowed';
+                }
+                if (genBtnTxt) genBtnTxt.innerText = `GET FULL RED SETTINGS (LOCKED ${finalGenShares}/5)`;
+            }
+        }
+
+        function dmsHashCode(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                let char = str.charCodeAt(i);
+                hash = (hash << 5) - hash + char;
+                hash |= 0;
+            }
+            return Math.abs(hash);
+        }
+
+        function generateFullRedSensitivity() {
+            if (finalGenShares < 5) {
+                showToast("⚠️ Complete all 5 WhatsApp shares first!");
+                return;
+            }
+
+            const inputName = document.getElementById('sensiDeviceName').value.trim();
+            const year = parseInt(document.getElementById('sensiReleaseYear').value);
+            const selectedSpec = document.getElementById('sensiSpecSelect').value;
+
+            if (inputName.length < 3 || !year || year < 2010 || year > 2027) {
+                showToast("❌ Please enter a valid device model name and release year (2012–2027)!");
+                return;
+            }
+
+            const seed = dmsHashCode(inputName.toLowerCase() + "_" + selectedSpec + "_" + year + "_" + sensiOS);
+            let baseGen = 194 + (seed % 5) - ((year - 2018) * 1.1);
+            if (baseGen > 199) baseGen = 199;
+            if (baseGen < 155) baseGen = 155;
+
+            lastGeneratedDmsSensi = {
+                device: inputName.toUpperCase(),
+                spec: selectedSpec,
+                year: year,
+                os: sensiOS,
+                general: Math.min(200, Math.max(140, Math.round(baseGen))),
+                redDot: Math.min(200, Math.max(130, Math.round(baseGen - 5 + (seed % 4)))),
+                scope2x: Math.min(200, Math.max(115, Math.round(baseGen - 12 + (seed % 3)))),
+                scope4x: Math.min(200, Math.max(95, Math.round(baseGen - 21 + (seed % 3)))),
+                sniper: Math.min(150, Math.max(50, Math.round(78 + (seed % 20)))),
+                freeLook: Math.min(200, Math.max(90, Math.round(115 + (seed % 30)))),
+                buttonSize: 44 + (seed % 7),
+                dpi: 420 + (seed % 160)
+            };
+
+            document.getElementById('sensiTargetLockBadge').innerText = `🎯 TARGET LOCK: ${lastGeneratedDmsSensi.device} (${selectedSpec} | ${year})`;
+            document.getElementById('outResGen').innerText = lastGeneratedDmsSensi.general;
+            document.getElementById('outResRed').innerText = lastGeneratedDmsSensi.redDot;
+            document.getElementById('outRes2x').innerText = lastGeneratedDmsSensi.scope2x;
+            document.getElementById('outRes4x').innerText = lastGeneratedDmsSensi.scope4x;
+            document.getElementById('outResSniper').innerText = lastGeneratedDmsSensi.sniper;
+            document.getElementById('outResFree').innerText = lastGeneratedDmsSensi.freeLook;
+            document.getElementById('outFireBtnAdvice').innerText = `Fire Button Size: ${lastGeneratedDmsSensi.buttonSize}% | Lower Right Placement`;
+
+            const tweaksTitle = document.getElementById('outSystemTweaksTitle');
+            const tweaksList = document.getElementById('outTweaksList');
+
+            if (sensiOS === 'iphone') {
+                tweaksTitle.innerText = '🍎 iPhone Custom Aim-Lock System Tweaks';
+                tweaksList.innerHTML = `
+                    <div><strong>1. Fire Button Size:</strong> <span class="text-pink-400 font-bold">${lastGeneratedDmsSensi.buttonSize}%</span> (Swipe straight up toward head).</div>
+                    <div><strong>2. Tracking Sensitivity:</strong> Set slider to Max Far-Right <em>(Settings &gt; Accessibility &gt; Touch &gt; AssistiveTouch)</em>.</div>
+                    <div><strong>3. Touch Accommodations:</strong> Turn ON, Hold Duration = <span class="text-emerald-400 font-bold">0.10s</span>.</div>
+                    <div><strong>4. Pointer Speed:</strong> Set slider to maximum <span class="text-emerald-400 font-bold">100%</span>.</div>
+                `;
+            } else {
+                tweaksTitle.innerText = '📱 Android Aim-Lock System Tweaks';
+                tweaksList.innerHTML = `
+                    <div><strong>1. Fire Button Size:</strong> <span class="text-pink-400 font-bold">${lastGeneratedDmsSensi.buttonSize}%</span></div>
+                    <div><strong>2. Developer Minimum Width (DPI):</strong> Set to <span class="text-emerald-400 font-bold">${lastGeneratedDmsSensi.dpi} DPI</span>.</div>
+                    <div><strong>3. Pointer Speed:</strong> Set to <span class="text-emerald-400 font-bold">Maximum Fast</span> <em>(Language &amp; Input)</em>.</div>
+                    <div><strong>4. Touch &amp; Hold Delay:</strong> Set to <span class="text-emerald-400 font-bold">Short (0.5s or 0.2s)</span>.</div>
+                    <div><strong>5. Animator Duration Scale:</strong> Set to <span class="text-emerald-400 font-bold">0.5x or OFF</span>.</div>
+                `;
+            }
+
+            const resBox = document.getElementById('sensiResultContainer');
+            resBox.classList.remove('hidden');
+            resBox.scrollIntoView({ behavior: 'smooth' });
+            showToast("🎯 Full Red Aim Fix Settings generated! Verified by DMS & ODUNWIRE.");
+        }
+
+        function copyDmsSensitivity() {
+            if (!lastGeneratedDmsSensi) return;
+            const textToCopy = `🎯 FULL RED AIM FIX SENSI FOR ${lastGeneratedDmsSensi.device}
+Sponsored by DMS | Verified by DMS & ODUNWIRE 🛡️
+
+• General: ${lastGeneratedDmsSensi.general}
+• Red Dot: ${lastGeneratedDmsSensi.redDot}
+• 2x Scope: ${lastGeneratedDmsSensi.scope2x}
+• 4x Scope: ${lastGeneratedDmsSensi.scope4x}
+• Sniper Scope: ${lastGeneratedDmsSensi.sniper}
+• Free Look: ${lastGeneratedDmsSensi.freeLook}
+• Fire Button Size: ${lastGeneratedDmsSensi.buttonSize}%
+Generated via NAIJATOPUP.NG: ${officialSiteUrl}`;
+
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const t = dmsTranslations[sensiLang] || dmsTranslations.en;
+                const btnTxt = document.getElementById('outCopyBtnTxt');
+                btnTxt.innerText = t.copiedBtn;
+                showToast("📋 Sensitivity settings copied to clipboard!");
+                setTimeout(() => {
+                    btnTxt.innerText = t.copyBtn;
+                }, 2500);
+            });
         }
 
         function submitOrder(e) {
@@ -2728,22 +3399,40 @@ Status: ${lastSuccessfulOrder.status}
             const p = products.find(x => x.id == productId || x.firestoreId == productId);
             if(!p) return;
             currentSelectedItem = p;
-            document.getElementById('checkoutItemTitle').innerHTML = `Item: <strong class="text-white">${p.title}</strong>`;
-            document.getElementById('checkoutItemPrice').innerText = `₦${Number(p.price).toLocaleString()}`;
-            
+
+            // Populate Dedicated Package Order Screen
+            document.getElementById('pkgScreenImg').src = p.icon || 'https://files.catbox.moe/w4tgaw.jpeg';
+            document.getElementById('pkgScreenTitle').innerText = p.title;
+            document.getElementById('pkgScreenPrice').innerText = `₦${Number(p.price).toLocaleString()}`;
+            document.getElementById('scrWalletBalance').innerText = userWalletBalance.toLocaleString();
+
             if(savedUserUids.length > 0) {
-                document.getElementById('custGameId').value = savedUserUids[0];
-                document.getElementById('quickSelectUidBtn').classList.remove('hidden');
+                document.getElementById('scrCustGameId').value = savedUserUids[0];
+                document.getElementById('scrQuickUidBtn').classList.remove('hidden');
             } else {
-                document.getElementById('quickSelectUidBtn').classList.add('hidden');
+                document.getElementById('scrQuickUidBtn').classList.add('hidden');
             }
-            
+
             if(currentUser) {
-                document.getElementById('custName').value = currentUser.displayName || currentUser.email.split('@')[0];
+                document.getElementById('scrCustName').value = currentUser.displayName || currentUser.email.split('@')[0];
             }
-            
-            nextCheckoutStep(1);
-            openModal('checkoutModal');
+
+            switchAppScreen('packageOrder');
+        }
+
+        function applySavedUidToScreen() {
+            if(savedUserUids.length > 0) {
+                document.getElementById('scrCustGameId').value = savedUserUids[0];
+                showToast("⚡ Applied saved UID: " + savedUserUids[0]);
+            }
+        }
+
+        function submitScreenOrder(e) {
+            e.preventDefault();
+            document.getElementById('custName').value = document.getElementById('scrCustName').value.trim();
+            document.getElementById('custGameId').value = document.getElementById('scrCustGameId').value.trim();
+            document.getElementById('custPhone').value = document.getElementById('scrCustPhone').value.trim();
+            submitOrder(e);
         }
 
         function nextCheckoutStep(step) {
