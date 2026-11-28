@@ -5,6 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>NAIJATOPUP.NG | Africa's Premier Gaming Marketplace &amp; Digital Top-Up Services</title>
     
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="dns-prefetch" href="https://files.catbox.moe">
+    <link rel="dns-prefetch" href="https://i.postimg.cc">
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -198,190 +204,186 @@
         </div>
     </header>
 
-    <!-- Hero Banner & Holiday Countdowns -->
-    <div class="relative bg-gradient-to-r from-pink-950 via-black to-emerald-950 border-b border-pink-500/20 py-10 px-4 sm:px-8">
-        <div class="max-w-7xl mx-auto space-y-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div class="text-center md:text-left space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 text-xs font-extrabold uppercase">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-                        <span id="liveUserCounter">6,854</span> Gamers Online • 🎄 <span id="liveDateBadge">Live Instant Top-Up Mode</span>
+    <!-- COMPACT HERO BANNER & VERIFICATION STRIP -->
+    <div class="relative bg-gradient-to-b from-pink-950/50 via-[#08060c] to-[#050507] border-b border-pink-500/20 pt-5 pb-6 px-3 sm:px-6">
+        <div class="max-w-7xl mx-auto space-y-4">
+            <!-- Top Row: Title, Site Verification & Wallet Actions -->
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4 bg-slate-950/80 border border-pink-500/25 rounded-3xl p-4 sm:p-5 shadow-xl">
+                <div class="text-center lg:text-left space-y-1.5">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[10px] font-black uppercase tracking-wider">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span>
+                            <span id="liveUserCounter">6,854</span> Online
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-pink-500/15 border border-pink-500/40 text-pink-300 text-[10px] font-black uppercase tracking-wider">
+                            <i class="fa-solid fa-shield-check text-emerald-400"></i> Verified by DMS &amp; ODUNWIRE
+                        </span>
+                        <span id="liveDateBadge" class="hidden sm:inline-block text-[10px] text-slate-400 font-bold">Instant Delivery</span>
                     </div>
-                    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Epic Holiday Deals &amp; Top-Ups! 🎁</h1>
-                    <p class="text-slate-300 text-xs sm:text-sm max-w-xl">Fastest game top-ups in Nigeria with instant automated delivery. Powered by NAIJATOPUP.</p>
+                    <h1 class="text-xl sm:text-3xl font-black text-white tracking-tight">Instant Game Top-Ups &amp; Digital Deals ⚡</h1>
+                    <p class="text-slate-400 text-xs max-w-xl">Fastest automated gaming &amp; data top-ups in Nigeria. Officially <span class="text-emerald-400 font-bold">Verified by DMS &amp; ODUNWIRE</span>.</p>
                 </div>
-                <div class="flex flex-wrap gap-3 justify-center">
-                    <button onclick="openAddFundsModal()" class="px-5 py-4 bg-emerald-500 hover:bg-emerald-400 text-black font-black rounded-2xl text-xs shadow-lg transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-wallet"></i> 💳 + ADD FUNDS
+
+                <div class="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
+                    <button onclick="openAddFundsModal()" class="px-4 py-3 bg-emerald-500 hover:bg-emerald-400 text-black font-black rounded-2xl text-xs shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-wallet"></i> + Add Funds
                     </button>
-                    <button onclick="switchAppScreen('store')" id="navScreenStoreBtn" class="px-5 py-4 bg-slate-900 hover:bg-slate-800 text-white border border-pink-500/40 font-black rounded-2xl text-xs shadow-lg transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-gamepad text-pink-400"></i> 🛒 ORDERS &amp; PACKAGES
-                    </button>
-                    <button onclick="switchAppScreen('sensi')" id="navScreenSensiBtn" class="px-5 py-4 bg-pink-500 hover:bg-pink-400 text-black font-black rounded-2xl text-xs shadow-lg transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-crosshair"></i> 🎯 AIM FIX SENSI (DMS)
+                    <button onclick="switchAppScreen('sensi')" class="px-4 py-3 bg-pink-500 hover:bg-pink-400 text-black font-black rounded-2xl text-xs shadow-lg shadow-pink-500/20 transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-crosshair"></i> Aim Fix Sensi
                     </button>
                 </div>
             </div>
 
-            <!-- DUAL HOLIDAY COUNTDOWN BOXES -->
-            <div id="holidayCountdownContainer" class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-                <div class="glass-modal p-5 rounded-3xl border border-red-500/40 shadow-[0_0_30px_rgba(239,68,68,0.2)]">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="text-sm font-black text-red-400 uppercase tracking-wider flex items-center gap-2">
-                            <span>🎄</span> Christmas Day Countdown
-                        </h3>
-                        <span id="xmasStatusBadge" class="text-[10px] bg-red-500/20 text-red-300 px-2.5 py-0.5 rounded-full font-bold border border-red-500/30">Active</span>
+            <!-- COMPACT WIDGET STRIP: CHRISTMAS, NEW YEAR & DAILY QUOTE IN SMALL CLEAN CARDS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <!-- Compact Christmas Countdown -->
+                <div class="bg-[#0e0b14] border border-red-500/30 rounded-2xl p-3 flex items-center justify-between gap-2 shadow-md">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-black text-red-400 uppercase tracking-wider flex items-center gap-1">
+                            <span>🎄</span> Christmas <span id="xmasStatusBadge" class="text-[9px] bg-red-500/20 text-red-300 px-1.5 py-0.2 rounded">Live</span>
+                        </div>
+                        <div id="xmasCelebrationMessage" class="hidden text-[10px] text-red-200 font-bold mt-0.5">🎅 Merry Christmas Gamers!</div>
                     </div>
-                    <div id="xmasCountdownGrid" class="grid grid-cols-4 gap-2 text-center">
-                        <div class="bg-slate-950 p-2.5 rounded-2xl border border-slate-800"><span id="xmasDays" class="text-xl font-black text-white block">00</span><span class="text-[9px] text-slate-400 uppercase font-bold">Days</span></div>
-                        <div class="bg-slate-950 p-2.5 rounded-2xl border border-slate-800"><span id="xmasHours" class="text-xl font-black text-white block">00</span><span class="text-[9px] text-slate-400 uppercase font-bold">Hours</span></div>
-                        <div class="bg-slate-950 p-2.5 rounded-2xl border border-slate-800"><span id="xmasMins" class="text-xl font-black text-white block">00</span><span class="text-[9px] text-slate-400 uppercase font-bold">Mins</span></div>
-                        <div class="bg-slate-950 p-2.5 rounded-2xl border border-slate-800"><span id="xmasSecs" class="text-xl font-black text-pink-400 block">00</span><span class="text-[9px] text-slate-400 uppercase font-bold">Secs</span></div>
-                    </div>
-                    <div id="xmasCelebrationMessage" class="hidden text-center p-3 mt-2 bg-red-500/20 border border-red-500/40 rounded-2xl text-xs text-red-200 font-bold leading-relaxed">
-                        🎅 Merry Christmas to all our esteemed gamers! May your ranks soar, your headshots be precise, and your wallet overflowing with blessings! 🎁✝️
+                    <div id="xmasCountdownGrid" class="flex items-center gap-1.5 text-center shrink-0">
+                        <div class="bg-slate-950 px-2 py-1 rounded-lg border border-slate-800"><span id="xmasDays" class="text-xs font-black text-white block leading-none">00</span><span class="text-[8px] text-slate-500 uppercase">D</span></div>
+                        <div class="bg-slate-950 px-2 py-1 rounded-lg border border-slate-800"><span id="xmasHours" class="text-xs font-black text-white block leading-none">00</span><span class="text-[8px] text-slate-500 uppercase">H</span></div>
+                        <div class="bg-slate-950 px-2 py-1 rounded-lg border border-slate-800"><span id="xmasMins" class="text-xs font-black text-white block leading-none">00</span><span class="text-[8px] text-slate-500 uppercase">M</span></div>
+                        <div class="bg-slate-950 px-2 py-1 rounded-lg border border-slate-800"><span id="xmasSecs" class="text-xs font-black text-pink-400 block leading-none">00</span><span class="text-[8px] text-slate-500 uppercase">S</span></div>
                     </div>
                 </div>
 
-                <div class="glass-modal p-5 rounded-3xl border border-emerald-500/40 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="text-sm font-black text-emerald-400 uppercase tracking-wider flex items-center gap-2">
-                            <span>🎆</span> New Year Countdown
-                        </h3>
-                        <span id="nyStatusBadge" class="text-[10px] bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full font-bold border border-emerald-500/30">Active</span>
+                <!-- Compact New Year Countdown -->
+                <div class="bg-[#0e0b14] border border-emerald-500/30 rounded-2xl p-3 flex items-center justify-between gap-2 shadow-md">
+                    <div class="min-w-0">
+                        <div class="text-[10px] font-black text-emerald-400 uppercase tracking-wider flex items-center gap-1">
+                            <span>🎆</span> New Year <span id="nyStatusBadge" class="text-[9px] bg-emerald-500/20 text-emerald-300 px-1.5 py-0.2 rounded">Live</span>
+                        </div>
+                        <div id="nyCelebrationMessage" class="hidden text-[10px] text-emerald-200 font-bold mt-0.5">🎉 Happy New Year!</div>
                     </div>
-                    <div id="nyCountdownGrid" class="grid grid-cols-4 gap-2 text-center">
-                        <div class="bg-slate-950 p-2.5 rounded-2xl border border-slate-800"><span id="nyDays" class="text-xl font-black text-white block">00</span><span class="text-[9px] text-slate-400 uppercase font-bold">Days</span></div>
-                        <div class="bg-slate-950 p-2.5 rounded-2xl border border-slate-800"><span id="nyHours" class="text-xl font-black text-white block">00</span><span class="text-[9px] text-slate-400 uppercase font-bold">Hours</span></div>
-                        <div class="bg-slate-950 p-2.5 rounded-2xl border border-slate-800"><span id="nyMins" class="text-xl font-black text-white block">00</span><span class="text-[9px] text-slate-400 uppercase font-bold">Mins</span></div>
-                        <div class="bg-slate-950 p-2.5 rounded-2xl border border-slate-800"><span id="nySecs" class="text-xl font-black text-emerald-400 block">00</span><span class="text-[9px] text-slate-400 uppercase font-bold">Secs</span></div>
+                    <div id="nyCountdownGrid" class="flex items-center gap-1.5 text-center shrink-0">
+                        <div class="bg-slate-950 px-2 py-1 rounded-lg border border-slate-800"><span id="nyDays" class="text-xs font-black text-white block leading-none">00</span><span class="text-[8px] text-slate-500 uppercase">D</span></div>
+                        <div class="bg-slate-950 px-2 py-1 rounded-lg border border-slate-800"><span id="nyHours" class="text-xs font-black text-white block leading-none">00</span><span class="text-[8px] text-slate-500 uppercase">H</span></div>
+                        <div class="bg-slate-950 px-2 py-1 rounded-lg border border-slate-800"><span id="nyMins" class="text-xs font-black text-white block leading-none">00</span><span class="text-[8px] text-slate-500 uppercase">M</span></div>
+                        <div class="bg-slate-950 px-2 py-1 rounded-lg border border-slate-800"><span id="nySecs" class="text-xs font-black text-emerald-400 block leading-none">00</span><span class="text-[8px] text-slate-500 uppercase">S</span></div>
                     </div>
-                    <div id="nyCelebrationMessage" class="hidden text-center p-3 mt-2 bg-emerald-500/20 border border-emerald-500/40 rounded-2xl text-xs text-emerald-200 font-bold leading-relaxed">
-                        🎉 Happy New Year! Wishing you massive success in life and in gaming. Greater victories, higher ranks, and endless joy await you! 🥂✨
+                </div>
+
+                <!-- Compact Daily Gamer Quote Box -->
+                <div id="dailyQuoteDisplay" class="bg-[#0e0b14] border border-pink-500/30 rounded-2xl p-3 flex items-center justify-between gap-2.5 shadow-md">
+                    <div class="min-w-0 flex-grow">
+                        <div class="flex items-center gap-1.5 text-[10px] font-black text-pink-400 uppercase tracking-wider">
+                            <i class="fa-solid fa-quote-left"></i> Daily Quote <span id="quoteAuthor" class="text-slate-400 font-semibold truncate">— NAIJATOPUP</span>
+                        </div>
+                        <p id="quoteTextContent" class="text-[11px] font-semibold text-slate-200 italic truncate mt-0.5" title="Daily Gamer Quote">
+                            "Hard work beats talent when talent doesn't work hard."
+                        </p>
                     </div>
+                    <button onclick="shareQuoteToWhatsApp()" title="Share Quote on WhatsApp" class="w-8 h-8 rounded-xl bg-green-500 hover:bg-green-400 text-black flex items-center justify-center shrink-0 transition cursor-pointer shadow">
+                        <i class="fa-brands fa-whatsapp text-sm font-bold"></i>
+                    </button>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Main Container -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full space-y-12">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 flex-grow w-full space-y-6">
 
-        <!-- DAILY GAMER QUOTE BOX WITH WHATSAPP SHARING -->
-        <section class="glass-modal p-6 sm:p-8 rounded-3xl border border-pink-500/40 relative shadow-xl">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-pink-500/20 border border-pink-500/40 text-pink-400 flex items-center justify-center font-black">
-                        <i class="fa-solid fa-quote-left"></i>
-                    </div>
-                    <h3 class="text-sm font-black text-white uppercase tracking-wider">🌟 Daily Gamer Quote Box (Resets 12:00 AM Daily)</h3>
-                </div>
-                <span class="text-[10px] bg-pink-500/20 text-pink-300 px-3 py-1 rounded-full font-bold border border-pink-500/30">Auto-Daily Refresh 🕒</span>
-            </div>
-            
-            <div id="dailyQuoteDisplay" class="py-4 px-2 text-center sm:text-left">
-                <p id="quoteTextContent" class="text-base sm:text-lg font-bold text-slate-200 italic mb-4 leading-relaxed">
-                    "Hard work beats talent when talent doesn't work hard. Keep grinding your rank, boss!"
-                </p>
-                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-slate-800/80">
-                    <span id="quoteAuthor" class="text-xs text-pink-400 font-extrabold">— NAIJATOPUP Community</span>
-                    <button onclick="shareQuoteToWhatsApp()" class="px-5 py-2.5 rounded-xl bg-green-500 hover:bg-green-400 text-black font-extrabold text-xs transition flex items-center gap-2 shadow-lg cursor-pointer">
-                        <i class="fa-brands fa-whatsapp text-base"></i> Share Quote to Friends 📲
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- SCREEN NAVIGATION TABS (ORDERS/PACKAGES vs SENSITIVITY HUB) -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-900/80 p-2.5 rounded-3xl border border-pink-500/30 shadow-xl">
-            <button onclick="switchAppScreen('store'); switchMainCategory('games');" id="tabScreen-games" class="py-3.5 px-4 rounded-2xl bg-pink-500 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md">
-                <i class="fa-solid fa-gamepad"></i> Game Top-Ups
+        <!-- CLEAN 5-PILL NAVIGATION BAR (INCLUDING FREE 2GB DATA PACKAGE!) -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 bg-[#0b0910] p-2.5 rounded-3xl border border-pink-500/30 shadow-xl">
+            <button onclick="switchAppScreen('store'); switchMainCategory('games');" id="tabScreen-games" class="py-3 px-3 rounded-2xl bg-pink-500 text-black font-black text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md">
+                <i class="fa-solid fa-gamepad"></i> <span>Game Top-Ups</span>
             </button>
-            <button onclick="switchAppScreen('store'); switchMainCategory('gadgets');" id="tabScreen-gadgets" class="py-3.5 px-4 rounded-2xl bg-slate-950 text-slate-300 hover:text-white border border-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-headset text-pink-400"></i> Gaming Gear
+            <button onclick="switchAppScreen('store'); switchMainCategory('gadgets');" id="tabScreen-gadgets" class="py-3 px-3 rounded-2xl bg-slate-950 text-slate-300 hover:text-white border border-slate-800 font-black text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-headset text-pink-400"></i> <span>Gaming Gear</span>
             </button>
-            <button onclick="switchAppScreen('store'); switchMainCategory('giftcards');" id="tabScreen-giftcards" class="py-3.5 px-4 rounded-2xl bg-slate-950 text-slate-300 hover:text-white border border-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-gift text-emerald-400"></i> Gift Cards
+            <button onclick="switchAppScreen('store'); switchMainCategory('giftcards');" id="tabScreen-giftcards" class="py-3 px-3 rounded-2xl bg-slate-950 text-slate-300 hover:text-white border border-slate-800 font-black text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-gift text-emerald-400"></i> <span>Gift Cards</span>
             </button>
-            <button onclick="switchAppScreen('sensi');" id="tabScreen-sensi" class="py-3.5 px-4 rounded-2xl bg-slate-950 text-pink-400 hover:bg-pink-500/20 border border-pink-500/40 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-crosshair"></i> Aim Fix Sensi
+            <button onclick="switchAppScreen('datapack');" id="tabScreen-datapack" class="py-3 px-3 rounded-2xl bg-slate-950 text-emerald-400 hover:bg-emerald-500/15 border border-emerald-500/35 font-black text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-wifi text-emerald-400"></i> <span>Free 2GB Data</span>
+            </button>
+            <button onclick="switchAppScreen('sensi');" id="tabScreen-sensi" class="col-span-2 sm:col-span-1 py-3 px-3 rounded-2xl bg-slate-950 text-pink-400 hover:bg-pink-500/15 border border-pink-500/35 font-black text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-crosshair text-pink-400"></i> <span>Aim Fix Sensi</span>
             </button>
         </div>
 
         <!-- SCREEN 1: ORDERS & PACKAGES STOREFRONT VIEW -->
-        <div id="storeScreenView" class="space-y-12">
-        <!-- CATEGORY SELECTORS & SEARCH -->
-        <div class="space-y-6">
-            <div class="flex flex-wrap items-center gap-3 justify-center sm:justify-start">
-                <button class="btn-cat active-btn px-6 py-3.5 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer" id="catBtn-games" onclick="switchMainCategory('games')">🎮 All Game Packages</button>
-                <button class="btn-cat px-6 py-3.5 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer" id="catBtn-gadgets" onclick="switchMainCategory('gadgets')">🎧 Gaming Gear &amp; Gadgets</button>
-                <button class="btn-cat px-6 py-3.5 rounded-2xl text-xs font-extrabold uppercase tracking-wider transition bg-slate-900 text-slate-300 border border-slate-800 cursor-pointer" id="catBtn-giftcards" onclick="switchMainCategory('giftcards')">💳 Gift Cards &amp; Subs</button>
-            </div>
-
-            <div class="flex flex-col md:flex-row gap-4 items-center justify-between bg-slate-900/60 p-4 rounded-3xl border border-slate-800 shadow-lg">
-                <div id="gameSubFilters" class="flex flex-wrap gap-2 w-full md:w-auto">
-                    <button class="btn-subfilter active-btn px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('all', this)">All Games</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('pubg', this)">PUBG</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('deltaforce', this)">Delta Force</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('mlbb', this)">MLBB</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('fcmobile', this)">FC Mobile</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('codm', this)">CODM</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('efootball', this)">eFootball</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('freefire', this)">Free Fire</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('bloodstrike', this)">Blood Strike</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('tiktok', this)">TikTok</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('dls', this)">DLS</button>
-                    <button class="btn-subfilter px-3.5 py-2.5 rounded-xl text-xs font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer" onclick="filterByGame('onestate', this)">OneState</button>
+        <div id="storeScreenView" class="space-y-6">
+            <!-- COMPACT SEARCH & GAME FILTER BAR -->
+            <div class="bg-[#0e0b14] p-3.5 sm:p-4 rounded-3xl border border-slate-800/90 shadow-lg space-y-3">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-base sm:text-lg font-black text-white tracking-tight border-l-4 border-pink-500 pl-3 uppercase" id="sectionHeading">
+                            🔥 Featured Games &amp; Top-Ups
+                        </h2>
+                    </div>
+                    <div class="relative w-full sm:w-72">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Search packages (e.g. 100 Diamonds, UC)..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-2.5 text-white text-xs focus:outline-none focus:border-pink-500 transition">
+                    </div>
                 </div>
 
-                <div class="relative w-full md:w-80">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-500 text-xs"></i>
-                    <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Search packages (e.g. 80 COD Points, AirPods)..." class="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-11 pr-4 py-3 text-white text-xs focus:outline-none focus:border-pink-500 transition">
+                <div id="gameSubFilters" class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+                    <button class="btn-subfilter active-btn px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('all', this)">All Games</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('freefire', this)">Free Fire</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('codm', this)">CODM</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('pubg', this)">PUBG</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('efootball', this)">eFootball</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('bloodstrike', this)">Blood Strike</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('fcmobile', this)">FC Mobile</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('mlbb', this)">MLBB</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('deltaforce', this)">Delta Force</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('tiktok', this)">TikTok</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('dls', this)">DLS</button>
+                    <button class="btn-subfilter px-3 py-1.5 rounded-xl text-[11px] font-bold transition bg-slate-950 text-slate-400 border border-slate-800 cursor-pointer shrink-0" onclick="filterByGame('onestate', this)">OneState</button>
                 </div>
             </div>
+
+            <!-- CLEAN PRODUCT GRID -->
+            <section id="catalogSection">
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5 sm:gap-4" id="productsGrid"></div>
+            </section>
+
+            <!-- COMPACT ORDER STATUS TRACKER -->
+            <section class="p-5 bg-[#0e0b14] rounded-3xl border border-pink-500/25 max-w-xl mx-auto shadow-lg text-center space-y-3">
+                <div class="flex items-center justify-center gap-2 text-xs font-black text-white uppercase">
+                    <i class="fa-solid fa-magnifying-glass-chart text-pink-400"></i> Track Order Status
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="trackQuery" placeholder="Enter WhatsApp number or Order ID..." class="flex-grow bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-pink-500 transition">
+                    <button onclick="checkOrderStatus()" class="px-5 py-2.5 bg-pink-500 hover:bg-pink-400 text-black font-black rounded-xl text-xs transition cursor-pointer">
+                        Track 🔍
+                    </button>
+                </div>
+                <div id="trackResultBox" class="hidden p-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-left text-xs"></div>
+            </section>
         </div>
 
-        <section id="catalogSection" class="pt-4">
-            <div class="flex items-center gap-3 mb-6">
-                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight border-l-4 border-pink-500 pl-4 uppercase" id="sectionHeading">
-                    🔥 Featured Games &amp; Top-Ups
-                </h2>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5 sm:gap-6" id="productsGrid"></div>
-        </section>
-
-        <!-- ORDER STATUS & HISTORY CHECKER TOOL -->
-        <section class="py-12 px-6 glass-modal rounded-3xl border border-pink-500/30 max-w-2xl mx-auto shadow-2xl text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-pink-500/10 border border-pink-500/30 text-pink-400 text-xs font-bold mb-3">
-                <i class="fa-solid fa-magnifying-glass-chart"></i> Track Your Transaction
-            </div>
-            <h3 class="text-2xl font-black text-white mb-2">Check Order Status</h3>
-            <p class="text-slate-400 text-xs mb-6">Enter your WhatsApp phone number or Order ID to verify instant processing status.</p>
-            
-            <div class="flex gap-2.5">
-                <input type="text" id="trackQuery" placeholder="e.g. 08012345678" class="flex-grow bg-slate-950 border border-slate-800 rounded-2xl px-4 py-3.5 text-white text-xs focus:outline-none focus:border-pink-500 transition">
-                <button onclick="checkOrderStatus()" class="px-6 py-3.5 bg-pink-500 hover:bg-pink-400 text-black font-black rounded-2xl text-xs transition cursor-pointer shadow-md">
-                    Check 🔍
+        <!-- SCREEN 1B: DEDICATED FREE 2GB DATA PACKAGE SCREEN -->
+        <section id="dataPackTool" class="hidden space-y-6">
+            <div class="flex items-center justify-between">
+                <button onclick="switchAppScreen('store')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white font-bold text-xs flex items-center gap-2 cursor-pointer transition">
+                    <i class="fa-solid fa-arrow-left text-pink-400"></i> Back to Storefront
                 </button>
+                <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-black uppercase">
+                    <i class="fa-solid fa-shield-check mr-1"></i> Verified by DMS &amp; ODUNWIRE
+                </span>
             </div>
-            <div id="trackResultBox" class="hidden mt-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-left text-xs"></div>
-        </section>
 
-        <!-- FREE 2GB DATA PACK TOOL -->
-        <section id="dataPackTool" class="py-12 border-t border-pink-500/20 scroll-mt-24">
-            <div class="text-center mb-8">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-green-500/20 border border-green-500/40 text-green-400 text-xs font-extrabold uppercase mb-3">
-                    <i class="fa-solid fa-wifi"></i> 100% Free Promo
+            <div class="text-center space-y-2">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-green-500/20 border border-green-500/40 text-green-400 text-xs font-extrabold uppercase">
+                    <i class="fa-solid fa-wifi"></i> 100% Free Data Promo
                 </div>
-                <h2 class="text-3xl font-extrabold text-white">Claim Free 2GB Data Pack 📶</h2>
-                <p class="text-slate-400 text-sm mt-2">Select your network, enter your number, and share to 10 WhatsApp groups to claim instantly!</p>
+                <h2 class="text-2xl sm:text-3xl font-black text-white">Claim Free 2GB Data Pack 📶</h2>
+                <p class="text-slate-400 text-xs sm:text-sm max-w-md mx-auto">Select your Nigerian SIM network, enter your phone number, and share to 10 WhatsApp groups to claim instantly!</p>
             </div>
 
-            <div class="glass-modal p-6 sm:p-8 rounded-3xl border border-pink-500/30 max-w-2xl mx-auto shadow-2xl relative">
+            <div class="glass-modal p-6 sm:p-8 rounded-3xl border border-emerald-500/35 max-w-xl mx-auto shadow-2xl relative">
                 <div id="dataFormArea" class="space-y-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Select SIM Network</label>
-                        <select id="simNetwork" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition">
+                        <select id="simNetwork" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-emerald-500 transition">
                             <option value="MTN">MTN Nigeria</option>
                             <option value="AIRTEL">Airtel Nigeria</option>
                             <option value="GLO">Glo Mobile</option>
@@ -390,7 +392,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-1.5">Mobile Phone Number</label>
-                        <input type="tel" id="dataPhoneNumber" placeholder="e.g. 08012345678" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-pink-500 transition">
+                        <input type="tel" id="dataPhoneNumber" placeholder="e.g. 08012345678" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3.5 text-white text-sm focus:outline-none focus:border-emerald-500 transition">
                     </div>
                     <button type="button" onclick="proceedToDataShare()" class="w-full py-4 rounded-2xl bg-green-500 hover:bg-green-400 text-black font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-green-500/20 cursor-pointer">
                         Proceed to Share Requirement 🚀
@@ -414,9 +416,6 @@
                 </div>
             </div>
         </section>
-
-
-        </div>
 
         <!-- SCREEN 2: DEDICATED PACKAGE ORDER SCREEN (OPENS WHEN ANY PACKAGE IS CLICKED) -->
         <div id="packageOrderScreenView" class="hidden space-y-6">
@@ -484,11 +483,8 @@
                     <i class="fa-solid fa-arrow-left text-pink-400"></i> Back to Storefront
                 </button>
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-3 py-1 rounded-full bg-pink-500/20 border border-pink-500/40 text-pink-300 text-[11px] font-black uppercase tracking-wider">
+                    <span class="px-3.5 py-1.5 rounded-full bg-pink-500/20 border border-pink-500/45 text-pink-300 text-xs font-black uppercase tracking-wider shadow">
                         <i class="fa-solid fa-award mr-1"></i> Sponsored by DMS
-                    </span>
-                    <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-black uppercase tracking-wider">
-                        <i class="fa-solid fa-circle-check mr-1"></i> Verified by DMS &amp; ODUNWIRE
                     </span>
                 </div>
             </div>
@@ -503,7 +499,7 @@
                     FULL RED <span class="text-pink-500">AIM FIX SETTINGS</span>
                 </h2>
                 <p class="text-slate-300 text-xs sm:text-sm font-bold">
-                    Sponsored by <span class="text-pink-400">DMS</span> • Officially Verified by <span class="text-emerald-400">DMS</span> &amp; <span class="text-emerald-400">ODUNWIRE</span> 🛡️
+                    Officially <span class="text-pink-400 uppercase">Sponsored by DMS</span> 🎯
                 </p>
 
                 <div class="flex justify-center pt-1">
@@ -589,8 +585,8 @@
             <!-- STEP 2: MAIN AIM FIX GENERATOR HUB (DEVICE INPUT + 5-SHARE GENERATOR GATE + RESULTS) -->
             <div id="sensiStep2HubCard" class="hidden space-y-8 max-w-3xl mx-auto">
                 <div class="glass-modal p-6 sm:p-8 rounded-3xl border border-pink-500/40 shadow-2xl space-y-6">
-                    <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs text-center font-bold">
-                        <i class="fa-solid fa-shield-check mr-1"></i> Sponsored by DMS • Verified by DMS &amp; ODUNWIRE — Hardware Calibration Unlocked!
+                    <div class="p-3.5 rounded-2xl bg-pink-500/10 border border-pink-500/35 text-pink-300 text-xs text-center font-bold">
+                        <i class="fa-solid fa-award mr-1"></i> Sponsored by DMS — Hardware Calibration Unlocked!
                     </div>
 
                     <!-- OS SWITCHER -->
@@ -654,8 +650,8 @@
                         <span id="sensiTargetLockBadge" class="px-3.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-black uppercase">
                             🎯 TARGET LOCK: DEVICE
                         </span>
-                        <span class="text-[11px] font-extrabold text-emerald-400">
-                            <i class="fa-solid fa-circle-check"></i> Verified by DMS &amp; ODUNWIRE
+                        <span class="text-[11px] font-extrabold text-pink-400">
+                            <i class="fa-solid fa-award"></i> Sponsored by DMS
                         </span>
                     </div>
 
@@ -749,7 +745,7 @@
                     </div>
 
                     <div class="text-center pt-2 border-t border-slate-800 text-[11px] text-slate-400 font-bold">
-                        Sponsored by <span class="text-pink-400">DMS</span> • Verified by <span class="text-emerald-400">DMS</span> &amp; <span class="text-emerald-400">ODUNWIRE</span>
+                        Officially Sponsored by <span class="text-pink-400">DMS</span>
                     </div>
                 </div>
             </div>
@@ -759,7 +755,7 @@
     <!-- SECRET FOOTER TRIGGER -->
     <footer class="border-t border-slate-800 bg-[#040306] py-10 text-slate-500 text-xs text-center mt-auto select-none space-y-2">
         <p onclick="handleSecretFooterClick()" class="cursor-pointer">© <span id="footerYear">2026</span> NaijaTopUp Marketplace. All Rights Reserved. 🎄</p>
-        <p class="text-[11px] text-slate-400 font-semibold">🏆 Aim Fix Hub Sponsored by <span class="text-pink-400 font-bold">DMS</span> • Verified by <span class="text-emerald-400 font-bold">DMS</span> &amp; <span class="text-emerald-400 font-bold">ODUNWIRE</span></p>
+        <p class="text-[11px] text-slate-300 font-bold">🛡️ Officially Verified by <span class="text-emerald-400">DMS</span> &amp; <span class="text-emerald-400">ODUNWIRE</span></p>
         <p class="text-[11px]">🛡️ Secure Centralized Gaming &amp; Digital Top-Up Infrastructure</p>
     </footer>
 
@@ -1477,12 +1473,15 @@
                 showToast(`🎉 Referral link detected! Register or sign in to claim your ₦200 free welcome bonus.`);
             }
 
-            initCloudSync();
-            startLiveUsers();
-            startFakePurchases();
-            checkSecretAdminHash();
+            renderCatalog();
             startHolidayCountdowns();
             rotateDailyQuote();
+            checkSecretAdminHash();
+            setTimeout(() => {
+                initCloudSync();
+                startLiveUsers();
+                startFakePurchases();
+            }, 50);
 
             window.addEventListener('hashchange', checkSecretAdminHash);
 
@@ -2229,7 +2228,8 @@ Click here: ${refLink}`;
             searchQuery = '';
 
             document.querySelectorAll('.btn-cat').forEach(b => b.classList.remove('active-btn'));
-            document.getElementById(`catBtn-${cat}`).classList.add('active-btn');
+            const legacyCatBtn = document.getElementById(`catBtn-${cat}`);
+            if (legacyCatBtn) legacyCatBtn.classList.add('active-btn');
 
             const subFilterBox = document.getElementById('gameSubFilters');
             if (cat === 'games') {
@@ -2278,16 +2278,16 @@ Click here: ${refLink}`;
 
             filtered.forEach(p => {
                 grid.innerHTML += `
-                    <div class="glass-card p-5 rounded-3xl flex flex-col justify-between text-center group cursor-pointer border border-slate-800 hover:border-pink-500 transition duration-150 shadow-xl">
+                    <div onclick="openCheckout('${p.id}')" class="glass-card p-4 rounded-2xl flex flex-col justify-between text-center group cursor-pointer border border-slate-800/90 hover:border-pink-500 transition duration-150 shadow-md">
                         <div class="relative">
-                            <span class="absolute -top-2 -right-2 text-[9px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full font-bold border border-green-500/35">⚡ Instant</span>
-                            <div class="w-16 h-16 mx-auto bg-slate-900/80 rounded-2xl flex items-center justify-center text-3xl mb-4 border border-slate-800 group-hover:scale-105 transition duration-150 overflow-hidden shadow-inner">
-                                <img src="${p.icon}" class="w-full h-full object-cover rounded-2xl" onerror="this.src='https://files.catbox.moe/w4tgaw.jpeg'">
+                            <span class="absolute -top-1.5 -right-1.5 text-[8px] bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded-full font-extrabold border border-emerald-500/35">⚡ Instant</span>
+                            <div class="w-14 h-14 mx-auto bg-slate-900 rounded-2xl flex items-center justify-center mb-3 border border-slate-800 group-hover:scale-105 transition duration-150 overflow-hidden">
+                                <img src="${p.icon}" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-2xl" onerror="this.src='https://files.catbox.moe/w4tgaw.jpeg'">
                             </div>
                         </div>
-                        <h3 class="font-bold text-sm text-white mb-2 leading-tight">${p.title}</h3>
-                        <div class="text-pink-400 font-black text-lg mb-4">₦${Number(p.price).toLocaleString()}</div>
-                        <button class="w-full py-3 rounded-xl bg-pink-500/10 text-pink-300 font-extrabold text-xs border border-pink-500/30 group-hover:bg-pink-500 group-hover:text-black transition cursor-pointer" onclick="openCheckout('${p.id}')">
+                        <h3 class="font-bold text-xs sm:text-sm text-white mb-1.5 leading-snug line-clamp-2">${p.title}</h3>
+                        <div class="text-pink-400 font-black text-base sm:text-lg mb-3">₦${Number(p.price).toLocaleString()}</div>
+                        <button type="button" class="w-full py-2.5 rounded-xl bg-pink-500/15 text-pink-300 font-extrabold text-xs border border-pink-500/30 group-hover:bg-pink-500 group-hover:text-black transition cursor-pointer">
                             Buy Now
                         </button>
                     </div>
@@ -2438,18 +2438,24 @@ Click here: ${refLink}`;
         // ==========================================
         function switchAppScreen(screenName) {
             const storeView = document.getElementById('storeScreenView');
+            const dataPackView = document.getElementById('dataPackTool');
             const pkgOrderView = document.getElementById('packageOrderScreenView');
             const sensiView = document.getElementById('sensitivity');
 
             storeView.classList.add('hidden');
+            if (dataPackView) dataPackView.classList.add('hidden');
             pkgOrderView.classList.add('hidden');
             sensiView.classList.add('hidden');
 
             // Reset top nav tab styles
-            ['games', 'gadgets', 'giftcards', 'sensi'].forEach(t => {
+            ['games', 'gadgets', 'giftcards', 'datapack', 'sensi'].forEach(t => {
                 const btn = document.getElementById(`tabScreen-${t}`);
                 if (btn) {
-                    btn.className = 'py-3.5 px-4 rounded-2xl bg-slate-950 text-slate-300 hover:text-white border border-slate-800 font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer';
+                    const spanCls = t === 'sensi' ? 'col-span-2 sm:col-span-1 ' : '';
+                    const colorCls = t === 'datapack' ? 'text-emerald-400 border-emerald-500/35 hover:bg-emerald-500/15' :
+                                     t === 'sensi' ? 'text-pink-400 border-pink-500/35 hover:bg-pink-500/15' :
+                                     'text-slate-300 border-slate-800 hover:text-white';
+                    btn.className = `${spanCls}py-3 px-3 rounded-2xl bg-slate-950 ${colorCls} border font-black text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer`;
                 }
             });
 
@@ -2457,10 +2463,19 @@ Click here: ${refLink}`;
                 sensiView.classList.remove('hidden');
                 const sensiBtn = document.getElementById('tabScreen-sensi');
                 if (sensiBtn) {
-                    sensiBtn.className = 'py-3.5 px-4 rounded-2xl bg-pink-500 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
+                    sensiBtn.className = 'col-span-2 sm:col-span-1 py-3 px-3 rounded-2xl bg-pink-500 text-black font-black text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
                 }
                 initSensiHubState();
                 sensiView.scrollIntoView({ behavior: 'smooth' });
+            } else if (screenName === 'datapack') {
+                if (dataPackView) {
+                    dataPackView.classList.remove('hidden');
+                    dataPackView.scrollIntoView({ behavior: 'smooth' });
+                }
+                const dataBtn = document.getElementById('tabScreen-datapack');
+                if (dataBtn) {
+                    dataBtn.className = 'py-3 px-3 rounded-2xl bg-emerald-500 text-black font-black text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
+                }
             } else if (screenName === 'packageOrder') {
                 pkgOrderView.classList.remove('hidden');
                 pkgOrderView.scrollIntoView({ behavior: 'smooth' });
@@ -2468,7 +2483,7 @@ Click here: ${refLink}`;
                 storeView.classList.remove('hidden');
                 const activeCatBtn = document.getElementById(`tabScreen-${currentMainCat}`) || document.getElementById('tabScreen-games');
                 if (activeCatBtn) {
-                    activeCatBtn.className = 'py-3.5 px-4 rounded-2xl bg-pink-500 text-black font-black text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
+                    activeCatBtn.className = 'py-3 px-3 rounded-2xl bg-pink-500 text-black font-black text-[11px] sm:text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer shadow-md';
                 }
             }
         }
