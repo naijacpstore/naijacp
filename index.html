@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>NAIJATOPUP.NG | Instant Gaming Top-Ups &amp; Digital Deals</title>
 
     <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
@@ -2151,16 +2151,50 @@
             }
         }
 
+        function isInAppBrowser() {
+            const ua = navigator.userAgent || '';
+            return /Telegram|FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|Twitter/i.test(ua);
+        }
+
         function loginWithGoogle() {
-            if (!auth || !db) return;
+            if (!auth || !db) {
+                showAuthAlert("⚠️ Authentication service is still initializing. Please try again.");
+                return;
+            }
             const provider = new firebase.auth.GoogleAuthProvider();
-            auth.signInWithRedirect(provider).catch(err => showAuthAlert(err.message));
+            provider.setCustomParameters({ prompt: 'select_account' });
+            if (isInAppBrowser()) {
+                showAuthAlert("⚠️ In-app browsers (like Telegram) may block Google sign-in. Redirecting or use Username & Password / open in Safari or Chrome.", true);
+                auth.signInWithRedirect(provider).catch(err => showAuthAlert("⚠️ " + err.message));
+                return;
+            }
+            auth.signInWithPopup(provider).catch(err => {
+                if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+                    auth.signInWithRedirect(provider).catch(rErr => showAuthAlert("⚠️ " + rErr.message));
+                } else {
+                    showAuthAlert("⚠️ " + (err && err.message ? err.message : "Google sign-in failed."));
+                }
+            });
         }
 
         function loginWithFacebook() {
-            if (!auth || !db) return;
+            if (!auth || !db) {
+                showAuthAlert("⚠️ Authentication service is still initializing. Please try again.");
+                return;
+            }
             const provider = new firebase.auth.FacebookAuthProvider();
-            auth.signInWithRedirect(provider).catch(err => showAuthAlert(err.message));
+            if (isInAppBrowser()) {
+                showAuthAlert("⚠️ In-app browsers (like Telegram) may block Facebook sign-in. Redirecting or use Username & Password / open in Safari or Chrome.", true);
+                auth.signInWithRedirect(provider).catch(err => showAuthAlert("⚠️ " + err.message));
+                return;
+            }
+            auth.signInWithPopup(provider).catch(err => {
+                if (err && (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment')) {
+                    auth.signInWithRedirect(provider).catch(rErr => showAuthAlert("⚠️ " + rErr.message));
+                } else {
+                    showAuthAlert("⚠️ " + (err && err.message ? err.message : "Facebook sign-in failed."));
+                }
+            });
         }
 
         function openEmailAuthModal() {
@@ -2415,6 +2449,15 @@
             }
 
             dispatchTelegramAlert(`💳 *NEW NAIJATOPUP DEPOSIT*\n\n🆔 Ref: #${depositObj.id}\n💰 Amount: ₦${depositObj.amount.toLocaleString()}\n👤 User: ${depositObj.username}\n📧 Email: ${depositObj.userEmail}`);
+            uploadedDepositReceiptBase64 = '';
+            const depFileInput = document.getElementById('depositReceiptFile');
+            if (depFileInput) depFileInput.value = '';
+            const depFileLbl = document.getElementById('depositFileLabel');
+            if (depFileLbl) {
+                depFileLbl.innerHTML = `<span class="text-emerald-400 text-xl">📤</span><span>Tap to select receipt screenshot</span>`;
+            }
+            const depForm = document.querySelector('#addFundsModal form');
+            if (depForm) depForm.reset();
             closeModal('addFundsModal');
             openModal('depositTimerModal');
             startDepositCountdown(180);
@@ -2947,7 +2990,7 @@
             const u = document.getElementById('adminUser').value.trim();
             const p = document.getElementById('adminPass').value.trim();
             if (u === atob('TWVybGlu') && p === atob('bWVybGluMQ==')) {
-                if (currentUser && currentUser.email.toLowerCase() === 'springdrecko7@gmail.com') {
+                if (currentUser && currentUser.email && currentUser.email.toLowerCase() === 'springdrecko7@gmail.com') {
                     closeModal('adminLoginModal');
                     openModal('adminDashboardModal');
                     renderAdminAnalytics();
