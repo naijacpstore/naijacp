@@ -47,6 +47,15 @@
         * {
             -webkit-tap-highlight-color: transparent;
             box-sizing: border-box;
+            touch-action: manipulation;
+        }
+        button, [role="button"], .exo-card, nav button {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        input, textarea, select, [contenteditable="true"] {
+            -webkit-user-select: text;
+            user-select: text;
         }
 
         body {
@@ -1450,7 +1459,7 @@
         let currentOrdersFilter = 'all';
 
         const baseSiteUrl = window.location.origin + window.location.pathname;
-        const officialSiteUrl = `${baseSiteUrl}?ref=vpboSKoAz8MV0lwIt71KlKhgfHW2`;
+        const officialSiteUrl = baseSiteUrl;
 
         // ==========================================
         // INITIALIZATION
@@ -1470,10 +1479,13 @@
             }
 
             const urlParams = new URLSearchParams(window.location.search);
-            const refParam = urlParams.get('ref');
+            const refParam = (urlParams.get('ref') || '').trim();
             if (refParam) {
                 localStorage.setItem('naijatopup_referredBy', refParam);
-                showToast("🎉 Referral link detected! Sign up to claim your ₦200 welcome bonus.");
+                if (window.history && window.history.replaceState) {
+                    const cleanUrl = window.location.origin + window.location.pathname + window.location.hash;
+                    window.history.replaceState({}, document.title, cleanUrl);
+                }
             }
 
             renderCatalog();
@@ -1509,7 +1521,7 @@
                                 savedUids: [],
                                 createdAt: Date.now()
                             });
-                            if (gInitialBalance > 0) showToast("🎁 ₦200 Free Welcome Bonus credited!");
+                            if (gInitialBalance > 0) { localStorage.removeItem('naijatopup_referredBy'); showToast("🎁 ₦200 Free Welcome Bonus credited via referral link!"); }
                         }
                         showToast("🎉 Successfully signed in!");
                     }
@@ -1581,7 +1593,7 @@
 
             if (tabName === 'orders') renderMyOrdersList();
             if (tabName === 'wallet') renderWalletActivityList();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         function setStepProgress(stepNum, labelText) {
@@ -1637,7 +1649,7 @@
             }
 
             renderCatalog();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         function backToPackageList() {
@@ -1702,14 +1714,19 @@
             renderCatalog();
         }
 
+        let searchDebounceTimer = null;
         function handleSearch(val) {
             searchQuery = val.toLowerCase().trim();
-            renderCatalog();
+            if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                renderCatalog();
+            }, 90);
         }
 
         function renderCatalog() {
             const grid = document.getElementById('productsGrid');
-            if (!grid) return;
+            const step2View = document.getElementById('orderStepView2');
+            if (!grid || !step2View || step2View.classList.contains('hidden')) return;
             grid.innerHTML = '';
 
             let filtered = products;
@@ -1769,7 +1786,7 @@
             document.getElementById('orderStepView2').classList.add('hidden');
             document.getElementById('orderStepView3').classList.remove('hidden');
             setStepProgress(3, 'Step 3 of 3 · Enter Player ID & Pay');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
         function applySavedUidToScreen() {
@@ -2045,9 +2062,7 @@
                 }
             });
 
-            defaultProducts.forEach(p => {
-                db.collection("products").doc(p.id.toString()).set(p, { merge: true });
-            });
+// Seeded on-demand in Admin Portal to keep page load instant
 
             db.collection("quotes").onSnapshot(snapshot => {
                 if (!snapshot.empty) {
@@ -2277,7 +2292,7 @@
                         savedUids: [],
                         createdAt: Date.now()
                     });
-                    if (initialBalance > 0) showToast("🎁 ₦200 Free Welcome Bonus credited!");
+                    if (initialBalance > 0) { localStorage.removeItem('naijatopup_referredBy'); showToast("🎁 ₦200 Free Welcome Bonus credited via referral link!"); }
                     showToast("🎉 Account created successfully!");
                     closeModal('emailAuthModal');
                 } else {
@@ -2953,8 +2968,10 @@
             if (el) {
                 el.classList.add('hidden');
                 el.classList.remove('flex');
-                const openModals = document.querySelectorAll('.fixed.flex:not(.hidden)');
-                if (openModals.length === 0) document.body.style.overflow = '';
+            }
+            const openModals = Array.from(document.querySelectorAll('[id$="Modal"], [id$="Sheet"]')).filter(m => !m.classList.contains('hidden') && m.classList.contains('flex'));
+            if (openModals.length === 0) {
+                document.body.style.overflow = '';
             }
         }
 
