@@ -59,9 +59,11 @@
             box-sizing: border-box;
             touch-action: manipulation;
         }
-        button, [role="button"], .exo-card, nav button {
+button, [role="button"], .exo-card, nav button, [onclick] {
             -webkit-user-select: none;
             user-select: none;
+            cursor: pointer;
+            touch-action: manipulation;
         }
         input, textarea, select, [contenteditable="true"] {
             -webkit-user-select: text;
@@ -453,15 +455,18 @@
                 <div class="exo-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
                     <div class="min-w-0 flex-grow">
                         <div class="text-[10px] font-black text-[#FF3ADF] uppercase tracking-wider">
-                            ❝ Daily Gamer Quote <span id="quoteAuthor" class="text-slate-400 font-semibold">— NAIJATOPUP</span>
+                            ❝ Daily Gamer Quote <span id="quoteAuthor" class="text-slate-400 font-semibold">— NAIJATOPUP Community</span>
                         </div>
-                        <p id="quoteTextContent" class="text-xs font-medium text-slate-300 italic truncate mt-0.5">
-                            "Hard work beats talent when talent doesn't work hard."
+                        <p id="quoteTextContent" class="text-xs font-medium text-slate-300 italic line-clamp-2 mt-0.5 leading-snug">
+                            "Santa brings toys, but true gamers bring the clutch."
                         </p>
                     </div>
-                    <button type="button" onclick="shareQuoteToWhatsApp()" title="Share on WhatsApp" class="w-8 h-8 rounded-xl bg-emerald-500 text-black flex items-center justify-center shrink-0 cursor-pointer hover:opacity-90 transition">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="nextRandomQuote()" title="Next Quote" class="w-8 h-8 rounded-xl bg-[#1F1826] border border-[#2A2133] hover:border-[#FF3ADF] text-white flex items-center justify-center cursor-pointer transition text-xs font-black">↻</button>
+                        <button type="button" onclick="shareQuoteToWhatsApp()" title="Share on WhatsApp" class="w-8 h-8 rounded-xl bg-emerald-500 text-black flex items-center justify-center cursor-pointer hover:opacity-90 transition">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
-                    </button>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -1428,6 +1433,8 @@
     <!-- JAVASCRIPT ENGINE                                         -->
     <!-- ========================================================= -->
     <script>
+        // Ensure instant, reliable tap/click handling across iOS Safari, Android, and Desktop
+        document.addEventListener("touchstart", function() {}, { passive: true });
         const APP_LOGO_URL = "https://i.postimg.cc/5yR4rfss/IMG-1727.jpg";
         const TELEGRAM_BOT_TOKEN = "9039132021:AAHw-678dbGMRHC1VJHfUX4pZNoESlveyu4";
         const TELEGRAM_CHAT_ID = "8117185582";
@@ -1533,13 +1540,537 @@
         ];
 
         const defaultQuotes = [
-            { id: 1, text: "Hard work beats talent when talent doesn't work hard. Keep grinding your rank, boss!", author: "NAIJATOPUP Community" },
-            { id: 2, text: "Every master was once a disaster. Never stop leveling up your skills!", author: "Gamer Wisdom" },
-            { id: 3, text: "Failure is just another level loaded before you beat the final boss.", author: "NAIJATOPUP Pro Tips" },
-            { id: 4, text: "Focus on the map, trust your muscle memory, and let your gameplay talk.", author: "Leaderboard Master" },
-            { id: 5, text: "Even a 1% HP comeback is still a legendary win. Never give up!", author: "Cozy Gamer Guild" },
-            { id: 6, text: "Reset your stats, learn from your last misplay, and respawn stronger for the next match.", author: "Next-Gen Gamer" }
-        ];
+            {
+                        "id": 1,
+                        "text": "Santa brings toys, but true gamers bring the clutch.",
+                        "author": "NAIJATOPUP Community"
+            },
+            {
+                        "id": 2,
+                        "text": "May your health bars be full and your Christmas stockings be packed with legendary loot!",
+                        "author": "Gamer Santa"
+            },
+            {
+                        "id": 3,
+                        "text": "All I want for Christmas is an unlimited frame rate, zero ping, and no server maintenance.",
+                        "author": "Pro Esports Proverb"
+            },
+            {
+                        "id": 4,
+                        "text": "Even Santa takes a break to grind his daily quests. Happy Holidays, champions!",
+                        "author": "NAIJATOPUP Pro Tips"
+            },
+            {
+                        "id": 5,
+                        "text": "Sleigh bells ring, enemy spotted. Let’s wrap up this match with a sweet victory!",
+                        "author": "Battle Royale Caroler"
+            },
+            {
+                        "id": 6,
+                        "text": "May your holiday nights be filled with cozy blankets, hot chocolate, and uninterrupted gaming sessions.",
+                        "author": "Cozy Gamer Guild"
+            },
+            {
+                        "id": 7,
+                        "text": "He's checking his list twice, but your K/D ratio is already legendary. Merry Christmas!",
+                        "author": "Lobby Legend"
+            },
+            {
+                        "id": 8,
+                        "text": "New year, new rank, zero excuses. Let’s climb to the top of the leaderboard!",
+                        "author": "NAIJATOPUP Community"
+            },
+            {
+                        "id": 9,
+                        "text": "May your ping be low and your victories high all through the new year!",
+                        "author": "Gamer New Year Blessing"
+            },
+            {
+                        "id": 10,
+                        "text": "Reset your stats, learn from last year's misplays, and respawn stronger for the new chapter.",
+                        "author": "Tactical Coach"
+            },
+            {
+                        "id": 11,
+                        "text": "Cheers to 365 new days of epic drops, legendary headshots, and unforgettable gaming moments with the squad.",
+                        "author": "NAIJATOPUP Pro Tips"
+            },
+            {
+                        "id": 12,
+                        "text": "Rank resets are temporary, but the grind is eternal. Happy New Year, gamers!",
+                        "author": "Veteran Controller"
+            },
+            {
+                        "id": 13,
+                        "text": "Leveling up into the new year with higher goals, sharper reflexes, and greater wins.",
+                        "author": "Next-Gen Gamer"
+            },
+            {
+                        "id": 14,
+                        "text": "Leave last year's lag behind. Let's make this year your highest-scoring season ever!",
+                        "author": "Leaderboard Master"
+            },
+            {
+                        "id": 15,
+                        "text": "A true champion doesn't fear the final circle; they own it.",
+                        "author": "Battle Royale Legend"
+            },
+            {
+                        "id": 16,
+                        "text": "One tap, one headshot, one step closer to Grandmaster.",
+                        "author": "Free Fire Sharpshooter"
+            },
+            {
+                        "id": 17,
+                        "text": "Lag can slow your screen, but it can never stop a winner's mindset.",
+                        "author": "NAIJATOPUP Community"
+            },
+            {
+                        "id": 18,
+                        "text": "Respect the grind in the lobby so you can celebrate on the podium.",
+                        "author": "Esports Captain"
+            },
+            {
+                        "id": 19,
+                        "text": "Good squads communicate; legendary squads read each other's minds.",
+                        "author": "Tactical Squad Leader"
+            },
+            {
+                        "id": 20,
+                        "text": "Never underestimate a player with 1 HP and full determination.",
+                        "author": "Clutch Master"
+            },
+            {
+                        "id": 21,
+                        "text": "Every loss is just a replay waiting to teach you the winning angle.",
+                        "author": "Pro Coach"
+            },
+            {
+                        "id": 22,
+                        "text": "Your aim improves the moment you stop blaming the lobby and start mastering your sensitivity.",
+                        "author": "DMS Aim Lab"
+            },
+            {
+                        "id": 23,
+                        "text": "Clean movement wins gunfights before the first bullet is even fired.",
+                        "author": "Movement King"
+            },
+            {
+                        "id": 24,
+                        "text": "Stay calm under pressure—the calmest trigger finger wins the 1v4.",
+                        "author": "Sniper Elite"
+            },
+            {
+                        "id": 25,
+                        "text": "Champions warm up in training ground while amateurs warm up excuses.",
+                        "author": "Arena Veteran"
+            },
+            {
+                        "id": 26,
+                        "text": "A golden boot on the virtual pitch starts with vision, patience, and timing.",
+                        "author": "eFootball Tactician"
+            },
+            {
+                        "id": 27,
+                        "text": "Don't just play for the rank badge; play so your name is remembered in the lobby.",
+                        "author": "Lobby Legend"
+            },
+            {
+                        "id": 28,
+                        "text": "High ground, full shield, and zero panic—that is the recipe for a Booyah.",
+                        "author": "Survival Pro"
+            },
+            {
+                        "id": 29,
+                        "text": "Even the best pro started with default skins and basic controls.",
+                        "author": "NAIJATOPUP Inspiration"
+            },
+            {
+                        "id": 30,
+                        "text": "Precision beats spray every single time when the final zone closes.",
+                        "author": "Headshot Specialist"
+            },
+            {
+                        "id": 31,
+                        "text": "Your squad's energy is your strongest weapon—keep the comms positive.",
+                        "author": "Team Captain"
+            },
+            {
+                        "id": 32,
+                        "text": "Greatness is built in the quiet hours when nobody is watching your rank climb.",
+                        "author": "Night Owl Gamer"
+            },
+            {
+                        "id": 33,
+                        "text": "A true striker never misses twice from the same angle.",
+                        "author": "Virtual Pitch Pro"
+            },
+            {
+                        "id": 34,
+                        "text": "Turn every respawn into a comeback story.",
+                        "author": "Arena Warrior"
+            },
+            {
+                        "id": 35,
+                        "text": "Master your recoil, master your nerves, master the match.",
+                        "author": "CODM Veteran"
+            },
+            {
+                        "id": 36,
+                        "text": "Winners adapt to every patch, every nerf, and every new meta.",
+                        "author": "Meta Analyst"
+            },
+            {
+                        "id": 37,
+                        "text": "Victory tastes sweeter when your whole squad survives to the end.",
+                        "author": "Squad Goals"
+            },
+            {
+                        "id": 38,
+                        "text": "Keep your crosshair at head level and your standards even higher.",
+                        "author": "FPS Mentor"
+            },
+            {
+                        "id": 39,
+                        "text": "You don't need luck when your positioning is already two steps ahead.",
+                        "author": "Zone Predictor"
+            },
+            {
+                        "id": 40,
+                        "text": "Play smart in the early game so you can dominate the endgame.",
+                        "author": "Strategy Guide"
+            },
+            {
+                        "id": 41,
+                        "text": "Every Booyah and Chicken Dinner begins with a fearless drop.",
+                        "author": "Drop Zone Ace"
+            },
+            {
+                        "id": 42,
+                        "text": "Confidence in a 1v1 comes from thousands of shots practiced in silence.",
+                        "author": "Training Ground Grind"
+            },
+            {
+                        "id": 43,
+                        "text": "Let your gameplay make all the noise on the scoreboard.",
+                        "author": "MVP Mindset"
+            },
+            {
+                        "id": 44,
+                        "text": "A defeat only becomes permanent if you refuse to queue up again.",
+                        "author": "Next-Gen Gamer"
+            },
+            {
+                        "id": 45,
+                        "text": "Sharp reflexes, smart rotations, unstoppable momentum.",
+                        "author": "Tournament MVP"
+            },
+            {
+                        "id": 46,
+                        "text": "True skill shines brightest when your loot is basic and the odds are stacked.",
+                        "author": "Underdog Hero"
+            },
+            {
+                        "id": 47,
+                        "text": "Protect your teammates, share your medkits, and conquer the map together.",
+                        "author": "Support Main"
+            },
+            {
+                        "id": 48,
+                        "text": "Champions don't wait for an easy lobby—they become the reason the lobby is tough.",
+                        "author": "Ranked Demon"
+            },
+            {
+                        "id": 49,
+                        "text": "Focus on progress every match, and the leaderboard will take care of itself.",
+                        "author": "NAIJATOPUP Pro Tips"
+            },
+            {
+                        "id": 50,
+                        "text": "One well-timed smoke grenade can save an entire championship run.",
+                        "author": "Tactical Support"
+            },
+            {
+                        "id": 51,
+                        "text": "Your thumb speed is only half the battle; game sense wins the war.",
+                        "author": "Mobile Esports Pro"
+            },
+            {
+                        "id": 52,
+                        "text": "From Bronze to Heroic, every tier is earned one smart decision at a time.",
+                        "author": "Rank Climber"
+            },
+            {
+                        "id": 53,
+                        "text": "Never celebrate before the victory screen appears—stay locked in till zero.",
+                        "author": "Final Second Clutch"
+            },
+            {
+                        "id": 54,
+                        "text": "Great gamers turn pressure into pure focus.",
+                        "author": "Ice Cold Clutch"
+            },
+            {
+                        "id": 55,
+                        "text": "Study your mini-map like a chessboard and outsmart every flank.",
+                        "author": "IGL Mastermind"
+            },
+            {
+                        "id": 56,
+                        "text": "Whether it's 90th-minute stoppage time or the final circle, never stop fighting.",
+                        "author": "Stoppage Time Hero"
+            },
+            {
+                        "id": 57,
+                        "text": "Upgrade your mindset first; the skins and trophies will follow.",
+                        "author": "NAIJATOPUP Community"
+            },
+            {
+                        "id": 58,
+                        "text": "Consistency turns a casual player into a feared competitor.",
+                        "author": "Daily Grinder"
+            },
+            {
+                        "id": 59,
+                        "text": "Speed without accuracy is just noise—make every shot count.",
+                        "author": "Marksman Code"
+            },
+            {
+                        "id": 60,
+                        "text": "The best comebacks happen when the scoreboard says you're down 3-0.",
+                        "author": "Comeback King"
+            },
+            {
+                        "id": 61,
+                        "text": "Trust your instincts, hold your angle, and let them walk into your crosshair.",
+                        "author": "Defender Pro"
+            },
+            {
+                        "id": 62,
+                        "text": "Every tournament champion was once nervous in their first ranked match.",
+                        "author": "Esports Historian"
+            },
+            {
+                        "id": 63,
+                        "text": "Keep your battery charged, your ping green, and your focus unbreakable.",
+                        "author": "Mobile Pro Setup"
+            },
+            {
+                        "id": 64,
+                        "text": "A real leader takes responsibility in defeat and shares credit in victory.",
+                        "author": "Clan Commander"
+            },
+            {
+                        "id": 65,
+                        "text": "Don't chase kills outside the safe zone—play for the crown.",
+                        "author": "Championship IQ"
+            },
+            {
+                        "id": 66,
+                        "text": "Your sensitivity settings are your signature; tune them until they feel like instinct.",
+                        "author": "ODUNWIRE Lab"
+            },
+            {
+                        "id": 67,
+                        "text": "When the squad sticks together, no ambush can break the formation.",
+                        "author": "Iron Wall Squad"
+            },
+            {
+                        "id": 68,
+                        "text": "Celebrate every milestone, then immediately set a higher target.",
+                        "author": "Relentless Gamer"
+            },
+            {
+                        "id": 69,
+                        "text": "Skill earns respect; sportsmanship earns legacy.",
+                        "author": "Fair Play Champion"
+            },
+            {
+                        "id": 70,
+                        "text": "Stay patient in the bushes, strike like lightning when the moment is right.",
+                        "author": "Stealth Assassin"
+            },
+            {
+                        "id": 71,
+                        "text": "A clean through-ball splits defenses just like a clean flank splits squads.",
+                        "author": "Playmaker 10"
+            },
+            {
+                        "id": 72,
+                        "text": "Never let one bad match ruin a whole night of great gaming.",
+                        "author": "Mental Reset"
+            },
+            {
+                        "id": 73,
+                        "text": "Champions treat every scrim like a grand final.",
+                        "author": "Scrim Warrior"
+            },
+            {
+                        "id": 74,
+                        "text": "Your fingers may get tired, but a champion's spirit never logs off.",
+                        "author": "Midnight Legend"
+            },
+            {
+                        "id": 75,
+                        "text": "May your holiday loot crates drop nothing but mythic and legendary items!",
+                        "author": "Festive Gamer"
+            },
+            {
+                        "id": 76,
+                        "text": "This Christmas, gift your squadmates a revive and a guaranteed Booyah.",
+                        "author": "Holiday Squad"
+            },
+            {
+                        "id": 77,
+                        "text": "New season, fresh K/D, and unstoppable energy—let's dominate!",
+                        "author": "Season Opener"
+            },
+            {
+                        "id": 78,
+                        "text": "Under the glow of the monitor, every night is an adventure waiting to happen.",
+                        "author": "Cozy Gamer Guild"
+            },
+            {
+                        "id": 79,
+                        "text": "Patience on the trigger separates the hunter from the hunted.",
+                        "author": "Sniper Proverb"
+            },
+            {
+                        "id": 80,
+                        "text": "Outthink, outposition, outplay—in that exact order.",
+                        "author": "Grandmaster Tactician"
+            },
+            {
+                        "id": 81,
+                        "text": "You are always one clutch play away from turning the entire match around.",
+                        "author": "Momentum Shifter"
+            },
+            {
+                        "id": 82,
+                        "text": "Keep your cool when third-partied; rotate smart and strike back.",
+                        "author": "Battle Royale Survivor"
+            },
+            {
+                        "id": 83,
+                        "text": "The scoreboard doesn't care about excuses—only execution.",
+                        "author": "Pro League Motto"
+            },
+            {
+                        "id": 84,
+                        "text": "Train your aim until muscle memory takes over in the heat of battle.",
+                        "author": "Aim Trainer Pro"
+            },
+            {
+                        "id": 85,
+                        "text": "A fearless entry fragger opens the door for the whole team to shine.",
+                        "author": "Entry Fragger"
+            },
+            {
+                        "id": 86,
+                        "text": "Greatness isn't given in a loot box; it's earned match after match.",
+                        "author": "NAIJATOPUP Wisdom"
+            },
+            {
+                        "id": 87,
+                        "text": "Respect every opponent, fear none.",
+                        "author": "Arena Creed"
+            },
+            {
+                        "id": 88,
+                        "text": "Keep pushing forward—your next match could be your new personal record.",
+                        "author": "Record Breaker"
+            },
+            {
+                        "id": 89,
+                        "text": "When your squad is down, become the storm they never saw coming.",
+                        "author": "Last Man Standing"
+            },
+            {
+                        "id": 90,
+                        "text": "Victory loves preparation, hydration, and a fully charged phone.",
+                        "author": "NAIJATOPUP Wellness"
+            },
+            {
+                        "id": 91,
+                        "text": "Master one weapon completely before trying to master them all.",
+                        "author": "Weapon Specialist"
+            },
+            {
+                        "id": 92,
+                        "text": "Even in winter snow maps, your aim should stay red hot.",
+                        "author": "Winter Ops"
+            },
+            {
+                        "id": 93,
+                        "text": "Every click, swipe, and tap brings you closer to mastery.",
+                        "author": "Mobile Legend"
+            },
+            {
+                        "id": 94,
+                        "text": "Don't fear losing points; fear playing without courage.",
+                        "author": "Rank Pusher"
+            },
+            {
+                        "id": 95,
+                        "text": "Smart cover usage turns an open field into your personal fortress.",
+                        "author": "Cover Specialist"
+            },
+            {
+                        "id": 96,
+                        "text": "A true playmaker makes everyone on the team look like an MVP.",
+                        "author": "Team MVP"
+            },
+            {
+                        "id": 97,
+                        "text": "Stay humble in victory and hungry in defeat.",
+                        "author": "Champion's Code"
+            },
+            {
+                        "id": 98,
+                        "text": "From solo queue to squad glory, earn every star on your profile.",
+                        "author": "Star Collector"
+            },
+            {
+                        "id": 99,
+                        "text": "Let your reflexes speak faster than the enemy's bullets.",
+                        "author": "Lightning Reflex"
+            },
+            {
+                        "id": 100,
+                        "text": "New month, new goals, same unstoppable hunger for the crown.",
+                        "author": "Leaderboard King"
+            },
+            {
+                        "id": 101,
+                        "text": "Good rotation beats good loot nine times out of ten.",
+                        "author": "Zone Master"
+            },
+            {
+                        "id": 102,
+                        "text": "Keep grinding today so tomorrow's lobby knows your name.",
+                        "author": "Rising Star"
+            },
+            {
+                        "id": 103,
+                        "text": "No retreat, no surrender—fight till the final whistle blows.",
+                        "author": "Pitch Warrior"
+            },
+            {
+                        "id": 104,
+                        "text": "Your best highlight clip is still waiting to be recorded.",
+                        "author": "Content Creator Pro"
+            },
+            {
+                        "id": 105,
+                        "text": "Play with heart, think with precision, win with pride.",
+                        "author": "NAIJATOPUP Elite"
+            },
+            {
+                        "id": 106,
+                        "text": "Here is to low ping, clean headshots, and endless victories all year long!",
+                        "author": "NAIJATOPUP Community"
+            }
+];
 
         const TEMP_MAIL_DOMAINS = [
             "tanpony.com", "bwmyga.com", "olipii.com", "tempmail.com", "temp-mail.org",
@@ -1550,7 +2081,7 @@
         ];
 
         let products = JSON.parse(localStorage.getItem('naijatopup_products')) || [...defaultProducts];
-        let quotes = JSON.parse(localStorage.getItem('naijatopup_quotes')) || [...defaultQuotes];
+        let quotes = JSON.parse(localStorage.getItem('naijatopup_quotes_v2')) || [...defaultQuotes];
         let orders = JSON.parse(localStorage.getItem('naijatopup_orders')) || [];
         let deposits = JSON.parse(localStorage.getItem('naijatopup_deposits')) || [];
         let supportTickets = JSON.parse(localStorage.getItem('naijatopup_support')) || [];
@@ -2370,6 +2901,7 @@
         // ==========================================
         // DAILY QUOTE & CLOUD SYNC
         // ==========================================
+        let currentQuoteIdx = 0;
         function rotateDailyQuote() {
             if (quotes.length === 0) return;
             const todayStr = new Date().toISOString().slice(0, 10);
@@ -2377,8 +2909,16 @@
             for (let i = 0; i < todayStr.length; i++) {
                 hash = todayStr.charCodeAt(i) + ((hash << 5) - hash);
             }
-            const index = Math.abs(hash) % quotes.length;
-            const q = quotes[index];
+            currentQuoteIdx = Math.abs(hash) % quotes.length;
+            const q = quotes[currentQuoteIdx];
+            document.getElementById('quoteTextContent').innerText = `"${q.text}"`;
+            document.getElementById('quoteAuthor').innerText = `— ${q.author}`;
+        }
+
+        function nextRandomQuote() {
+            if (quotes.length === 0) return;
+            currentQuoteIdx = (currentQuoteIdx + 1) % quotes.length;
+            const q = quotes[currentQuoteIdx];
             document.getElementById('quoteTextContent').innerText = `"${q.text}"`;
             document.getElementById('quoteAuthor').innerText = `— ${q.author}`;
         }
@@ -3559,8 +4099,7 @@ ${officialSiteUrl}`;
 
         function exportOrdersCSV() {
             if (orders.length === 0) return;
-            let csv = "OrderID,Date,Customer,GameID,Phone,Email,Product,Amount,Status
-";
+            let csv = "OrderID,Date,Customer,GameID,Phone,Email,Product,Amount,Status\n";
             orders.forEach(o => { csv += `"${o.id}","${o.date}","${o.customer}","${o.gameId}","${o.phone}","${o.userEmail}","${o.product}",${o.amount},"${o.status}"
 `; });
             downloadCSVFile(csv, "NaijaTopUp_Orders.csv");
@@ -3568,8 +4107,7 @@ ${officialSiteUrl}`;
 
         function exportDepositsCSV() {
             if (deposits.length === 0) return;
-            let csv = "DepositID,Date,Username,Email,Amount,Status
-";
+            let csv = "DepositID,Date,Username,Email,Amount,Status\n";
             deposits.forEach(d => { csv += `"${d.id}","${d.date}","${d.username}","${d.userEmail}",${d.amount},"${d.status}"
 `; });
             downloadCSVFile(csv, "NaijaTopUp_Deposits.csv");
