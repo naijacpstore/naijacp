@@ -154,6 +154,15 @@ button, [role="button"], .exo-card, nav button, [onclick] {
         }
         .toast-enter { animation: slideInUp 0.25s ease forwards; }
         .toast-exit { animation: fadeOutDown 0.25s ease forwards; }
+
+        @keyframes stepFadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .step-fade-in {
+            animation: stepFadeIn 0.22s ease-out;
+        }
+
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#FF3ADF] selection:text-black">
@@ -374,7 +383,24 @@ button, [role="button"], .exo-card, nav button, [onclick] {
             </div>
 
             <!-- STEP 1 VIEW: 3x3 PLATFORM / GAME GRID -->
-            <div id="orderStepView1" class="space-y-4">
+            <div id="orderStepView1" class="space-y-4 step-fade-in">
+                <!-- Live Promo & Hot Deals Banner -->
+                <div id="promoBannerCard" onclick="handlePromoBannerClick()" class="exo-card rounded-2xl p-3.5 bg-gradient-to-r from-[#FF3ADF]/15 via-[#17121C] to-[#B829FF]/15 border-[#FF3ADF]/35 flex items-center justify-between gap-3 cursor-pointer">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-xl bg-[#FF3ADF]/20 border border-[#FF3ADF]/40 text-[#FF3ADF] flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span id="promoBannerTag" class="px-2 py-0.5 rounded-full bg-[#FF3ADF] text-black text-[9px] font-black uppercase">INSTANT</span>
+                                <span id="promoBannerTitle" class="text-xs font-extrabold text-white truncate">1–3 Min Game Top-Up Delivery</span>
+                            </div>
+                            <p id="promoBannerSub" class="text-[11px] text-slate-300 truncate mt-0.5">Fund wallet from ₦1,000+ or earn ₦50 per referral</p>
+                        </div>
+                    </div>
+                    <button type="button" onclick="event.stopPropagation(); cyclePromoBanner();" title="Next Promo" class="w-7 h-7 rounded-lg bg-[#1F1826] border border-[#2A2133] text-slate-300 hover:text-white flex items-center justify-center text-xs font-black shrink-0 cursor-pointer">›</button>
+                </div>
+
                 <div class="flex items-center justify-between">
                     <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">What do you want to top up?</h1>
                 </div>
@@ -451,22 +477,21 @@ button, [role="button"], .exo-card, nav button, [onclick] {
                     </button>
                 </div>
 
-                <!-- Compact Daily Gamer Quote Card -->
+                <!-- Compact Daily Gamer Quote Card (1 Quote / Day, Resets 12:00 AM) -->
                 <div class="exo-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
                     <div class="min-w-0 flex-grow">
-                        <div class="text-[10px] font-black text-[#FF3ADF] uppercase tracking-wider">
-                            ❝ Daily Gamer Quote <span id="quoteAuthor" class="text-slate-400 font-semibold">— NAIJATOPUP Community</span>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-black text-[#FF3ADF] uppercase tracking-wider">❝ Daily Gamer Quote</span>
+                            <span class="text-[9px] font-bold text-slate-400 bg-[#1F1826] border border-[#2A2133] px-2 py-0.5 rounded-full">Resets 12:00 AM</span>
+                            <span id="quoteAuthor" class="text-[10px] text-slate-400 font-semibold">— NAIJATOPUP Community</span>
                         </div>
-                        <p id="quoteTextContent" class="text-xs font-medium text-slate-300 italic line-clamp-2 mt-0.5 leading-snug">
+                        <p id="quoteTextContent" class="text-xs font-medium text-slate-300 italic line-clamp-2 mt-1 leading-snug">
                             "Santa brings toys, but true gamers bring the clutch."
                         </p>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="nextRandomQuote()" title="Next Quote" class="w-8 h-8 rounded-xl bg-[#1F1826] border border-[#2A2133] hover:border-[#FF3ADF] text-white flex items-center justify-center cursor-pointer transition text-xs font-black">↻</button>
-                        <button type="button" onclick="shareQuoteToWhatsApp()" title="Share on WhatsApp" class="w-8 h-8 rounded-xl bg-emerald-500 text-black flex items-center justify-center cursor-pointer hover:opacity-90 transition">
+                    <button type="button" onclick="shareQuoteToWhatsApp()" title="Share Today's Quote on WhatsApp" class="w-8 h-8 rounded-xl bg-emerald-500 text-black flex items-center justify-center shrink-0 cursor-pointer hover:opacity-90 transition">
                         <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.37z"/></svg>
-                        </button>
-                    </div>
+                    </button>
                 </div>
             </div>
 
@@ -529,12 +554,24 @@ button, [role="button"], .exo-card, nav button, [onclick] {
                             <input type="text" id="scrCustName" class="w-full bg-[#0F0B11] border border-[#2A2133] rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#FF3ADF] transition" placeholder="e.g. Jamiu Pro" required>
                         </div>
 
-                        <div>
-                            <div class="flex items-center justify-between mb-1.5">
-                                <label class="block text-xs font-bold text-slate-300">Player ID / UID / Account Tag</label>
-                                <button type="button" id="scrQuickUidBtn" onclick="applySavedUidToScreen()" class="hidden text-[11px] bg-[#FF3ADF]/20 text-[#FF3ADF] hover:bg-[#FF3ADF] hover:text-black px-2.5 py-0.5 rounded-lg font-bold transition cursor-pointer">⚡ Use Saved UID</button>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="sm:col-span-2">
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="block text-xs font-bold text-slate-300">Player ID / UID / Tag</label>
+                                    <button type="button" id="scrQuickUidBtn" onclick="applySavedUidToScreen()" class="hidden text-[11px] bg-[#FF3ADF]/20 text-[#FF3ADF] hover:bg-[#FF3ADF] hover:text-black px-2.5 py-0.5 rounded-lg font-bold transition cursor-pointer">⚡ Saved UID</button>
+                                </div>
+                                <input type="text" id="scrCustGameId" class="w-full bg-[#0F0B11] border border-[#2A2133] rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#FF3ADF] transition" placeholder="e.g. 6823019283" required>
                             </div>
-                            <input type="text" id="scrCustGameId" class="w-full bg-[#0F0B11] border border-[#2A2133] rounded-2xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#FF3ADF] transition" placeholder="e.g. 6823019283" required>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-300 mb-1.5">Server / Region</label>
+                                <select id="scrCustRegion" class="w-full bg-[#0F0B11] border border-[#2A2133] rounded-2xl px-3 py-3 text-white text-xs font-bold focus:outline-none focus:border-[#FF3ADF] transition">
+                                    <option value="Global / Africa">Global / Africa</option>
+                                    <option value="Middle East">Middle East</option>
+                                    <option value="Brazil">Brazil</option>
+                                    <option value="Europe">Europe</option>
+                                    <option value="Asia">Asia</option>
+                                </select>
+                            </div>
                         </div>
 
                         <div>
@@ -858,12 +895,16 @@ button, [role="button"], .exo-card, nav button, [onclick] {
         <!-- TAB 4: MORE (PROFILE, GET THE APP GUIDE, MENU & THEME) -->
         <!-- ===================================================== -->
         <section id="tabView-more" class="hidden space-y-4">
-            <div class="exo-card rounded-3xl p-4 flex items-center gap-3.5">
-                <img id="moreUserAvatarImg" src="https://i.postimg.cc/5yR4rfss/IMG-1727.jpg" alt="Profile" class="w-12 h-12 rounded-full object-cover border border-[#FF3ADF]/40 shrink-0">
-                <div class="min-w-0 flex-grow">
-                    <div id="moreUsernameDisplay" class="text-sm font-black text-white truncate">@gamer</div>
-                    <div id="moreEmailDisplay" class="text-xs text-slate-400 truncate">gamer@gmail.com</div>
+            <div onclick="openProfileSettingsModal()" class="exo-card exo-card-hover rounded-3xl p-4 flex items-center justify-between gap-3.5 cursor-pointer">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <img id="moreUserAvatarImg" src="https://i.postimg.cc/5yR4rfss/IMG-1727.jpg" alt="Profile" class="w-12 h-12 rounded-full object-cover border border-[#FF3ADF]/40 shrink-0">
+                    <div class="min-w-0">
+                        <div id="moreUsernameDisplay" class="text-sm font-black text-white truncate">@gamer</div>
+                        <div id="moreEmailDisplay" class="text-xs text-slate-400 truncate">gamer@gmail.com</div>
+                        <div class="text-[10px] font-bold text-[#FF3ADF] mt-0.5">Tap to edit name, password &amp; gamer tag</div>
+                    </div>
                 </div>
+                <span class="text-slate-400 font-bold text-sm shrink-0">Edit ›</span>
             </div>
 
             <!-- Menu Group 1: Get the App, Account & Referrals -->
@@ -1037,28 +1078,114 @@ button, [role="button"], .exo-card, nav button, [onclick] {
     <!-- MODALS & BOTTOM SHEETS                                    -->
     <!-- ========================================================= -->
 
+
+    <!-- USER PROFILE QUICK SETTINGS MODAL -->
+    <div id="profileSettingsModal" class="fixed inset-0 z-[155] hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85">
+        <div class="glass-modal w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-[#2A2133] pb-3.5">
+                <div class="flex items-center gap-3">
+                    <img id="profileModalAvatar" src="https://i.postimg.cc/5yR4rfss/IMG-1727.jpg" alt="Profile" class="w-11 h-11 rounded-2xl object-cover border border-[#FF3ADF]/40">
+                    <div>
+                        <h3 class="text-base font-black text-white">Account &amp; Profile</h3>
+                        <p id="profileModalEmail" class="text-[11px] text-slate-400">gamer@gmail.com</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeModal('profileSettingsModal')" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer font-bold">✕</button>
+            </div>
+
+            <!-- Section 1: Change Display Name & Default Region -->
+            <form onsubmit="handleUpdateProfileDetails(event)" class="bg-[#0F0B11] border border-[#2A2133] rounded-2xl p-4 space-y-3">
+                <div class="text-xs font-black text-[#FF3ADF] uppercase tracking-wider">Profile &amp; Gamer Preferences</div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Display Name / Gamer Tag</label>
+                    <input type="text" id="profDisplayNameInput" class="w-full bg-[#17121C] border border-[#2A2133] rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-[#FF3ADF]" placeholder="e.g. Merlin Pro" required>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1">Default Game Server / Region</label>
+                    <select id="profDefaultRegionInput" class="w-full bg-[#17121C] border border-[#2A2133] rounded-xl px-3.5 py-2.5 text-white text-xs font-bold focus:outline-none focus:border-[#FF3ADF]">
+                        <option value="Global / Africa">Global / Africa</option>
+                        <option value="Middle East">Middle East</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Asia">Asia</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-[#FF3ADF] hover:opacity-90 text-black font-black text-xs cursor-pointer transition">
+                    Save Profile Changes
+                </button>
+            </form>
+
+            <!-- Section 2: Change Password -->
+            <form onsubmit="handleChangeAccountPassword(event)" class="bg-[#0F0B11] border border-[#2A2133] rounded-2xl p-4 space-y-3">
+                <div class="text-xs font-black text-emerald-400 uppercase tracking-wider">Change Password</div>
+                <p id="passwordProviderNote" class="text-[11px] text-slate-400 leading-relaxed">
+                    Set a new password (minimum 6 characters) for your account.
+                </p>
+                <div id="emailPasswordFields" class="space-y-2.5">
+                    <input type="password" id="profCurrentPassInput" class="w-full bg-[#17121C] border border-[#2A2133] rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-emerald-500" placeholder="Current password (if required)">
+                    <input type="password" id="profNewPassInput" class="w-full bg-[#17121C] border border-[#2A2133] rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none focus:border-emerald-500" placeholder="New password (min 6 chars)" minlength="6" required>
+                </div>
+                <button type="submit" id="profChangePassBtn" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs cursor-pointer transition">
+                    Update Password
+                </button>
+            </form>
+
+            <!-- Section 3: Account ID & Quick Shortcuts -->
+            <div class="bg-[#0F0B11] border border-[#2A2133] rounded-2xl p-3.5 flex items-center justify-between gap-2 text-xs">
+                <div class="min-w-0">
+                    <div class="text-[10px] font-bold text-slate-400 uppercase">Account UID</div>
+                    <div id="profUidText" class="font-mono text-slate-200 truncate text-[11px]">---</div>
+                </div>
+                <button type="button" onclick="copyCurrentUserUid()" class="px-3 py-1.5 rounded-xl bg-[#17121C] border border-[#2A2133] text-white font-bold text-[11px] cursor-pointer shrink-0">
+                    Copy UID
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- INVITE FRIENDS SHEET -->
     <div id="inviteSheetModal" class="fixed inset-0 z-[150] hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85">
-        <div class="glass-modal w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-2xl">
+        <div class="glass-modal w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between">
-                <h3 class="text-lg font-black text-white">Invite friends</h3>
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">Refer &amp; Earn Real Wallet Cash</span>
+                    <h3 class="text-lg font-black text-white">Invite Friends &amp; Earn ₦50</h3>
+                </div>
                 <button type="button" onclick="closeModal('inviteSheetModal')" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer font-bold">
                     ✕
                 </button>
             </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-                Share your invite link with fellow gamers. Anyone who joins with a referral link gets a <strong class="text-emerald-400">₦200 bonus</strong>, and you earn <strong class="text-[#FF3ADF]">₦50 bonus</strong> for every referral!
-            </p>
+
+            <!-- How Referral Works Breakdown -->
+            <div class="bg-[#0F0B11] border border-[#2A2133] rounded-2xl p-4 space-y-2.5 text-xs text-slate-300 leading-relaxed">
+                <div class="text-[11px] font-black uppercase tracking-wider text-[#FF3ADF]">🎁 How Our Referral System Works</div>
+                <div class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-black">1.</span>
+                    <span><strong>Share Your Invite Message:</strong> Tap either button below to copy your invite message + link or send it directly to friends &amp; gaming groups on WhatsApp.</span>
+                </div>
+                <div class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-black">2.</span>
+                    <span><strong>Your Friend Gets ₦200 Free:</strong> Anyone who creates &amp; verifies an account using your link gets a <strong class="text-emerald-400">₦200 Welcome Bonus</strong> added to their wallet immediately!</span>
+                </div>
+                <div class="flex items-start gap-2">
+                    <span class="text-emerald-400 font-black">3.</span>
+                    <span><strong>You Earn ₦50 Per Invite:</strong> You receive <strong class="text-[#FF3ADF]">₦50 instant cash</strong> straight into your wallet for every single friend who joins—unlimited invites!</span>
+                </div>
+            </div>
+
+            <!-- Referral Link Box -->
             <div class="bg-[#0F0B11] border border-[#2A2133] rounded-2xl p-3.5 text-center space-y-1">
-                <span class="text-[10px] text-slate-400 uppercase font-bold">Your Referral Link</span>
+                <span class="text-[10px] text-slate-400 uppercase font-bold">Your Personal Referral Link</span>
                 <input type="text" id="referralLinkInput" readonly class="w-full bg-transparent text-center text-xs font-mono font-bold text-[#FF3ADF] focus:outline-none select-all">
             </div>
+
+            <!-- Action Buttons -->
             <div class="space-y-2.5">
-                <button type="button" onclick="copyReferralLink()" class="w-full py-3.5 rounded-2xl bg-[#FF3ADF] text-black font-black text-xs cursor-pointer transition">
-                    Copy my invite link 📋
+                <button type="button" onclick="shareReferralWhatsApp()" class="w-full py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition">
+                    <span>Share Invite &amp; Bonus Info on WhatsApp 📲</span>
                 </button>
-                <button type="button" onclick="shareReferralWhatsApp()" class="w-full py-3.5 rounded-2xl bg-emerald-500 text-black font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition">
-                    Share on WhatsApp 📲
+                <button type="button" onclick="copyReferralLink()" class="w-full py-3.5 rounded-2xl bg-[#FF3ADF] hover:opacity-90 text-black font-black text-xs flex items-center justify-center gap-2 cursor-pointer transition">
+                    <span>Copy Invite Link &amp; Full Message 📋</span>
                 </button>
             </div>
         </div>
@@ -2366,6 +2493,7 @@ button, [role="button"], .exo-card, nav button, [onclick] {
 
             renderCatalog();
             rotateDailyQuote();
+            scheduleMidnightQuoteReset();
             checkSecretAdminHash();
             setTimeout(() => {
                 initCloudSync();
@@ -2722,6 +2850,7 @@ button, [role="button"], .exo-card, nav button, [onclick] {
                 date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
                 customer: customerName,
                 gameId: gameId,
+                region: (document.getElementById('scrCustRegion')?.value || 'Global / Africa'),
                 phone: phoneNum,
                 userEmail: currentUser.email,
                 product: currentSelectedItem.title,
@@ -2801,8 +2930,8 @@ button, [role="button"], .exo-card, nav button, [onclick] {
             if (myOrders.length === 0) {
                 listEl.innerHTML = `
                     <div class="exo-card rounded-3xl p-8 text-center space-y-3">
-                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[#FF3ADF]/15 text-[#FF3ADF] flex items-center justify-center text-xl">
-                            📦
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-[#FF3ADF]/15 text-[#FF3ADF] flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
                         </div>
                         <div class="text-sm font-black text-white">No orders found</div>
                         <p class="text-xs text-slate-400">Your game top-ups and package purchases will appear here.</p>
@@ -2875,8 +3004,8 @@ button, [role="button"], .exo-card, nav button, [onclick] {
             activity.forEach(item => {
                 const isDeposit = item.type === 'deposit';
                 const iconHtml = isDeposit
-                    ? `<div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 font-black">🏦</div>`
-                    : `<div class="w-10 h-10 rounded-xl bg-[#FF3ADF]/15 text-[#FF3ADF] flex items-center justify-center shrink-0 font-black">🎮</div>`;
+                    ? `<div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h1M14 10h1M9 14h1M14 14h1"/></svg></div>`
+                    : `<div class="w-10 h-10 rounded-xl bg-[#FF3ADF]/15 text-[#FF3ADF] flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg></div>`;
 
                 const amountHtml = isDeposit
                     ? `<span class="text-sm font-black text-emerald-400">+₦${item.amount.toLocaleString()}</span>`
@@ -2904,20 +3033,12 @@ button, [role="button"], .exo-card, nav button, [onclick] {
         let currentQuoteIdx = 0;
         function rotateDailyQuote() {
             if (quotes.length === 0) return;
-            const todayStr = new Date().toISOString().slice(0, 10);
+            const todayStr = getLocalMidnightDateKey();
             let hash = 0;
             for (let i = 0; i < todayStr.length; i++) {
                 hash = todayStr.charCodeAt(i) + ((hash << 5) - hash);
             }
             currentQuoteIdx = Math.abs(hash) % quotes.length;
-            const q = quotes[currentQuoteIdx];
-            document.getElementById('quoteTextContent').innerText = `"${q.text}"`;
-            document.getElementById('quoteAuthor').innerText = `— ${q.author}`;
-        }
-
-        function nextRandomQuote() {
-            if (quotes.length === 0) return;
-            currentQuoteIdx = (currentQuoteIdx + 1) % quotes.length;
             const q = quotes[currentQuoteIdx];
             document.getElementById('quoteTextContent').innerText = `"${q.text}"`;
             document.getElementById('quoteAuthor').innerText = `— ${q.author}`;
@@ -3007,6 +3128,11 @@ Top up your favorite games here: ${officialSiteUrl}`);
                     userWalletBalance = data.balance || 0;
                     userReferralEarnings = data.referralEarnings || 0;
                     savedUserUids = data.savedUids || [];
+                    if (data.preferredRegion) {
+                        localStorage.setItem('naijatopup_default_region', data.preferredRegion);
+                        const rSel = document.getElementById('scrCustRegion');
+                        if (rSel) rSel.value = data.preferredRegion;
+                    }
                     updateWalletUI();
                     renderSavedUids();
                 }
@@ -3373,18 +3499,32 @@ Top up your favorite games here: ${officialSiteUrl}`);
             openModal('inviteSheetModal');
         }
 
+        function getFullReferralPromoMessage(refLink) {
+            return `🔥 *CLAIM YOUR FREE ₦200 WELCOME BONUS ON NAIJATOPUP.NG!* 🔥
+
+Looking for the fastest, cheapest & most trusted plug for *Game Top-Ups (Free Fire, CODM, PUBG, eFootball, Mobile Legends, Blood Strike)*, *Cheap Data*, & *Pro Aim Fix Sensitivity Tools*? ⚡🎮
+
+🎁 *HOW THE REFERRAL BONUS WORKS:*
+1️⃣ Sign up using my special invite link below and verify your Gmail to receive *₦200 FREE* added straight to your wallet immediately!
+2️⃣ Once inside, share your own invite link with your squad & friends and earn *₦50 CASH* for every single person who registers!
+3️⃣ Use your wallet balance for instant 1–3 minute automated top-ups 24/7 with zero stress.
+
+👇 *Tap the link below to register now & claim your ₦200 bonus:*
+${refLink}`;
+        }
+
         function copyReferralLink() {
             if (!currentUser) return;
             const refLink = `${baseSiteUrl}?ref=${currentUser.uid}`;
-            copyPlainText(refLink, "📋 Invite link copied!");
+            const fullPromoMsg = getFullReferralPromoMessage(refLink);
+            copyPlainText(fullPromoMsg, "📋 Invite message & link copied!");
         }
 
         function shareReferralWhatsApp() {
             if (!currentUser) return;
             const refLink = `${baseSiteUrl}?ref=${currentUser.uid}`;
-            const msg = encodeURIComponent(`🔥 Join me on NAIJATOPUP.NG for instant game top-ups (Free Fire, CODM, PUBG, eFootball) and get a ₦200 welcome bonus!
-
-${refLink}`);
+            const fullPromoMsg = getFullReferralPromoMessage(refLink);
+            const msg = encodeURIComponent(fullPromoMsg);
             window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
         }
 
@@ -3446,10 +3586,16 @@ ${refLink}`);
         function handleDepositFileSelect(e) {
             const file = e.target.files[0];
             if (file) {
-                document.getElementById('depositFileLabel').innerHTML = `<span class="text-emerald-400 text-xl">✅</span> <span class="text-emerald-400 font-bold">${file.name} Attached</span>`;
-                const reader = new FileReader();
-                reader.onload = function(evt) { uploadedDepositReceiptBase64 = evt.target.result; };
-                reader.readAsDataURL(file);
+                document.getElementById('depositFileLabel').innerHTML = `<span class="text-emerald-400 text-xl">⏳</span> <span class="text-slate-300 font-bold">Optimizing ${file.name}...</span>`;
+                compressReceiptImage(file).then(compressedDataUrl => {
+                    uploadedDepositReceiptBase64 = compressedDataUrl;
+                    document.getElementById('depositFileLabel').innerHTML = `<span class="text-emerald-400 text-xl">✅</span> <span class="text-emerald-400 font-bold">${file.name} Ready</span>`;
+                }).catch(() => {
+                    const reader = new FileReader();
+                    reader.onload = function(evt) { uploadedDepositReceiptBase64 = evt.target.result; };
+                    reader.readAsDataURL(file);
+                    document.getElementById('depositFileLabel').innerHTML = `<span class="text-emerald-400 text-xl">✅</span> <span class="text-emerald-400 font-bold">${file.name} Attached</span>`;
+                });
             }
         }
 
@@ -3527,7 +3673,7 @@ ${refLink}`);
 🎮 Package: ${order.product}
 💰 Amount: ₦${order.amount.toLocaleString()}
 👤 Customer: ${order.customer}
-🎯 Game ID: ${order.gameId}
+🎯 Game ID: ${order.gameId} (${order.region || 'Global'})
 📱 WhatsApp: ${order.phone}`);
         }
 
@@ -3978,6 +4124,196 @@ ${officialSiteUrl}`;
             showToast(toastMessage);
         }
 
+
+        // ==========================================
+        // PROMO BANNER ROTATOR
+        // ==========================================
+        const promoBanners = [
+            { tag: "INSTANT", title: "1–3 Min Game Top-Up Delivery", sub: "Fund wallet from ₦1,000+ or earn ₦50 per referral", action: () => openAddFundsModal() },
+            { tag: "REFER & EARN", title: "Invite Friends · Get ₦200 / Earn ₦50", sub: "Tap to open your invite link and share with your squad", action: () => openInviteSheet() },
+            { tag: "PRO TOOLS", title: "Full Red Aim Fix Sensi & Free 2GB", sub: "Calibrated sensitivity settings for iPhone & Android", action: () => openSpecialToolsHub('sensi') }
+        ];
+        let currentPromoIdx = 0;
+
+        function cyclePromoBanner() {
+            currentPromoIdx = (currentPromoIdx + 1) % promoBanners.length;
+            const p = promoBanners[currentPromoIdx];
+            const tagEl = document.getElementById('promoBannerTag');
+            const titleEl = document.getElementById('promoBannerTitle');
+            const subEl = document.getElementById('promoBannerSub');
+            if (tagEl) tagEl.innerText = p.tag;
+            if (titleEl) titleEl.innerText = p.title;
+            if (subEl) subEl.innerText = p.sub;
+        }
+
+        function handlePromoBannerClick() {
+            const p = promoBanners[currentPromoIdx] || promoBanners[0];
+            if (p && typeof p.action === 'function') p.action();
+        }
+
+        // ==========================================
+        // STRICT 1 QUOTE PER DAY (RESETS 12:00 AM)
+        // ==========================================
+        function getLocalMidnightDateKey() {
+            const d = new Date();
+            const yyyy = d.getFullYear();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function scheduleMidnightQuoteReset() {
+            const now = new Date();
+            const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1, 0);
+            const msUntilMidnight = Math.max(1000, nextMidnight.getTime() - now.getTime());
+            setTimeout(() => {
+                rotateDailyQuote();
+                scheduleMidnightQuoteReset();
+            }, msUntilMidnight);
+        }
+
+        // ==========================================
+        // USER PROFILE SETTINGS (NAME, REGION, PASSWORD)
+        // ==========================================
+        function openProfileSettingsModal() {
+            if (!currentUser) {
+                openModal('authWallModal');
+                return;
+            }
+            const email = currentUser.email || 'gamer@gmail.com';
+            const currentName = currentUser.displayName || email.split('@')[0];
+            const savedRegion = localStorage.getItem('naijatopup_default_region') || 'Global / Africa';
+
+            document.getElementById('profileModalAvatar').src = currentUser.photoURL || APP_LOGO_URL;
+            document.getElementById('profileModalEmail').innerText = email;
+            document.getElementById('profDisplayNameInput').value = currentName;
+            document.getElementById('profDefaultRegionInput').value = savedRegion;
+            document.getElementById('profUidText').innerText = currentUser.uid;
+            document.getElementById('profCurrentPassInput').value = '';
+            document.getElementById('profNewPassInput').value = '';
+
+            const isPasswordUser = currentUser.providerData && currentUser.providerData.some(p => p.providerId === 'password');
+            const noteEl = document.getElementById('passwordProviderNote');
+            const fieldsEl = document.getElementById('emailPasswordFields');
+            const passBtn = document.getElementById('profChangePassBtn');
+
+            if (!isPasswordUser) {
+                noteEl.innerText = "Your account uses social sign-in (Google/Facebook). We can send a password reset email to your Gmail if you want to set a password login.";
+                fieldsEl.classList.add('hidden');
+                passBtn.innerText = "Send Reset Link to Gmail";
+            } else {
+                noteEl.innerText = "Enter your new password (at least 6 characters). If Firebase asks for recent login, enter your current password too.";
+                fieldsEl.classList.remove('hidden');
+                passBtn.innerText = "Update Password";
+            }
+
+            openModal('profileSettingsModal');
+        }
+
+        async function handleUpdateProfileDetails(e) {
+            e.preventDefault();
+            if (!currentUser) return;
+            const newName = document.getElementById('profDisplayNameInput').value.trim();
+            const newRegion = document.getElementById('profDefaultRegionInput').value;
+            if (!newName) return;
+
+            localStorage.setItem('naijatopup_default_region', newRegion);
+            const regionSelect = document.getElementById('scrCustRegion');
+            if (regionSelect) regionSelect.value = newRegion;
+
+            try {
+                await currentUser.updateProfile({ displayName: newName });
+            } catch (err) {}
+
+            if (db) {
+                await db.collection("users").doc(currentUser.uid).set({
+                    displayName: newName,
+                    preferredRegion: newRegion
+                }, { merge: true }).catch(() => {});
+            }
+
+            updateProfileHeaderUI(currentUser);
+            const scrName = document.getElementById('scrCustName');
+            if (scrName) scrName.value = newName;
+            showToast("✅ Profile updated!");
+            closeModal('profileSettingsModal');
+        }
+
+        async function handleChangeAccountPassword(e) {
+            e.preventDefault();
+            if (!currentUser || !auth) return;
+            const isPasswordUser = currentUser.providerData && currentUser.providerData.some(p => p.providerId === 'password');
+
+            if (!isPasswordUser) {
+                try {
+                    await auth.sendPasswordResetEmail(currentUser.email);
+                    showToast("✅ Password reset link sent to " + currentUser.email);
+                } catch (err) {
+                    showToast("⚠️ " + err.message);
+                }
+                return;
+            }
+
+            const currentPass = document.getElementById('profCurrentPassInput').value.trim();
+            const newPass = document.getElementById('profNewPassInput').value.trim();
+            if (newPass.length < 6) {
+                showToast("⚠️ New password must be at least 6 characters.");
+                return;
+            }
+
+            try {
+                if (currentPass && currentUser.email) {
+                    const cred = firebase.auth.EmailAuthProvider.credential(currentUser.email, currentPass);
+                    await currentUser.reauthenticateWithCredential(cred);
+                }
+                await currentUser.updatePassword(newPass);
+                document.getElementById('profCurrentPassInput').value = '';
+                document.getElementById('profNewPassInput').value = '';
+                showToast("✅ Password changed successfully!");
+            } catch (err) {
+                if (err && err.code === 'auth/requires-recent-login') {
+                    showToast("⚠️ Enter your current password above to verify and change password.");
+                } else {
+                    showToast("⚠️ " + (err && err.message ? err.message : "Could not update password."));
+                }
+            }
+        }
+
+        function copyCurrentUserUid() {
+            if (!currentUser) return;
+            copyPlainText(currentUser.uid, "📋 Account UID copied!");
+        }
+
+        // ==========================================
+        // RECEIPT IMAGE COMPRESSOR (PREVENTS >1MB FIRESTORE FAILURES)
+        // ==========================================
+        function compressReceiptImage(file, maxWidth = 820, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    const img = new Image();
+                    img.onload = function() {
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = evt.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
         // ==========================================
         // UTILITIES, LIVE ACTIVITY & ADMIN PORTAL
         // ==========================================
@@ -4052,7 +4388,7 @@ ${officialSiteUrl}`;
                 const randomPhone = prefixes[Math.floor(Math.random() * prefixes.length)] + "***" + Math.floor(1000 + Math.random() * 9000);
                 const randomProduct = products[Math.floor(Math.random() * products.length)];
                 showToast(`<strong class="text-[#FF3ADF]">${randomName} (${randomPhone})</strong> bought <strong>${randomProduct.title}</strong>`);
-            }, 9500);
+            }, 22000);
         }
 
         function handleAdminLogin(e) {
@@ -4169,20 +4505,27 @@ ${officialSiteUrl}`;
             });
         }
 
-        async function approveDeposit(depositId, userId, amount) {
-            if (!confirm(`Approve ₦${amount.toLocaleString()}?`)) return;
-            if (db) {
-                await db.collection("deposits").doc(depositId).update({ status: 'Approved' });
-                const userRef = db.collection("users").doc(userId);
-                const userDoc = await userRef.get();
-                if (userDoc.exists) await userRef.update({ balance: (userDoc.data().balance || 0) + amount });
-            }
-            showToast(`Credited ₦${amount.toLocaleString()}!`);
+        function approveDeposit(depositId, userId, amount) {
+            openCustomConfirm("Approve Deposit", `Credit ₦${Number(amount).toLocaleString()} to this user's wallet?`, async () => {
+                if (db) {
+                    await db.collection("deposits").doc(depositId).update({ status: 'Approved' });
+                    const userRef = db.collection("users").doc(userId);
+                    const userDoc = await userRef.get();
+                    if (userDoc.exists) await userRef.update({ balance: (userDoc.data().balance || 0) + Number(amount) });
+                }
+                showToast(`Credited ₦${Number(amount).toLocaleString()}!`);
+                renderAdminDeposits();
+                renderAdminAnalytics();
+            });
         }
 
-        async function declineDeposit(depositId) {
-            if (!confirm("Decline deposit?")) return;
-            if (db) await db.collection("deposits").doc(depositId).update({ status: 'Declined' });
+        function declineDeposit(depositId) {
+            openCustomConfirm("Decline Deposit", "Are you sure you want to decline this deposit request?", async () => {
+                if (db) await db.collection("deposits").doc(depositId).update({ status: 'Declined' });
+                showToast("Deposit declined.");
+                renderAdminDeposits();
+                renderAdminAnalytics();
+            });
         }
 
         function renderAdminSupport() {
@@ -4288,7 +4631,12 @@ ${officialSiteUrl}`;
         }
 
         function deleteProductCloud(docId) {
-            if (confirm("Delete package?") && db) db.collection("products").doc(docId.toString()).delete();
+            openCustomConfirm("Delete Package", "Remove this package from the store?", async () => {
+                if (db) {
+                    await db.collection("products").doc(docId.toString()).delete();
+                    showToast("Package deleted.");
+                }
+            });
         }
     </script>
 </body>
